@@ -33,7 +33,10 @@ const MovieContext = ({ children }) => {
     setLoading(true);
     setError(false);
     try {
-      const apiLink = active === "ALL" ? `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc` : `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&with_genres=${getMovieGenreID(active)}&page=${page}&sort_by=popularity.desc`;
+      const apiLink =
+        active === "ALL"
+          ? `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=${page}&sort_by=popularity.desc`
+          : `https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&with_genres=${getMovieGenreID(active)}&page=${page}&sort_by=popularity.desc`;
       const req = await fetch(apiLink, options);
       const res = await req.json();
 
