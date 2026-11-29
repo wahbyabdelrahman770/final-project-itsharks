@@ -23,7 +23,6 @@ export default function Movies() {
   } = useMovie();
 
   const { theme } = useTheme();
-
   return (
     // bg-[#08090d]
     <div className="min-h-screen ">
@@ -31,7 +30,8 @@ export default function Movies() {
         {/* Hero */}
         <section className="relative flex flex-col justify-center gap-7 py-24 border-b border-white/10">
           <span className="text-xs font-bold tracking-[4px] flex flex-row items-center gap-2">
-            <span className="inline-block w-6 h-[2.05px] bg-[#e50924]"></span> THE COMPLETE COLLECTION
+            <span className="inline-block w-6 h-[2.05px] bg-[#e50924]"></span>{" "}
+            THE COMPLETE COLLECTION
           </span>
 
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8">
@@ -189,15 +189,17 @@ export default function Movies() {
         </section>
 
         {/* Movies */}
-        {loading ? <Loading /> : <section className="grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-12">
-          {(
-            movies.map((movie) => {
+        {loading ? (
+          <Loading />
+        ) : (
+          <section className="grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-12">
+            {movies.map((movie) => {
               return <MovieCard key={movie.id} movie={movie} />;
-            })
-          )}
-          {error == true && <ErrorState />}
-          {movieLength == 0 && <NotFound />}
-        </section>}
+            })}
+            {error == true && <ErrorState />}
+            {movieLength == 0 && <NotFound />}
+          </section>
+        )}
 
         {/* Pagination */}
         <section className="flex justify-center items-center gap-2 py-24">
