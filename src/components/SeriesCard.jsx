@@ -2,12 +2,12 @@ import { FaHeart, FaPlay, FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { ImageWithLoading } from "./Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 import { getTvGenre } from "../utils/genres";
-import { useAuth } from "../contexts/Auth/AuthContext";
+import { useFavorites } from "../contexts/favorites/FavContext";
 
 const SeriesCard = ({
   series: { id, poster_path, name, vote_average, first_air_date, genre_ids },
 }) => {
-  const { seriesFavBtn, favouriteSeries } = useAuth();
+  const { seriesFavBtn, favouriteSeries } = useFavorites();
   let favColor = favouriteSeries.some((fav) => fav.id == id);
   return (
     <div className="group relative block h-full">

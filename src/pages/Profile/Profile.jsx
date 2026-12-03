@@ -1,10 +1,10 @@
 import { FiUser, FiMail, FiPhone } from "react-icons/fi";
-import { useAuth } from "../../contexts/Auth/AuthContext";
 import FavMovieCard from "../../components/FavMovieCard";
 import FavSeriesCard from "../../components/FavSeriesCard";
+import { useFavorites } from "../../contexts/favorites/FavContext";
 
 const Profile = () => {
-  const { favouriteMovies, favouriteSeries } = useAuth();
+  const { favouriteMovies, favouriteSeries } = useFavorites();
 
   return (
     <section className="min-h-screen px-5 md:px-10 py-16">

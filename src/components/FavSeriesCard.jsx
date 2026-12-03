@@ -1,12 +1,12 @@
 import { FaHeart, FaPlay, FaStar, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useAuth } from "../contexts/Auth/AuthContext";
 import { ImageWithLoading } from "./Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
+import { useFavorites } from "../contexts/favorites/FavContext";
 
 const FavSeriesCard = ({
   fav: { id, poster_path, name, vote_average, first_air_date, genres },
 }) => {
-  const { removeSeriesBtn } = useAuth();
+  const { removeSeriesBtn } = useFavorites();
   return (
     <div className="group relative block h-full">
       {/* Favorite / Remove Button */}
