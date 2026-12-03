@@ -42,13 +42,13 @@ import MovieRecommendations from "./pages/MovieRecommendations/MovieRecommendati
 import SeriesRecommendations from "./pages/SeriesRecommendations/SeriesRecommendations";
 import Register from "./pages/register/Register";
 import Profile from "./pages/Profile/Profile";
-import AuthContext from "./contexts/Auth/AuthContext";
+import FavoritesProvider from "./contexts/favorites/FavContext";
 
 const App = () => {
   const { theme } = useTheme();
 
   return (
-    <AuthContext>
+    <FavoritesProvider>
       <NavContext>
         <HomeProvider>
           <MovieContext>
@@ -138,7 +138,7 @@ const App = () => {
           </MovieContext>
         </HomeProvider>
       </NavContext>
-    </AuthContext>
+    </FavoritesProvider>
   );
 };
 
