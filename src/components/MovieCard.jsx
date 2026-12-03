@@ -2,13 +2,13 @@ import { FaPlay, FaStar, FaHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { ImageWithLoading } from "./Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 import { getMovieGenre } from "../utils/genres";
-import { useAuth } from "../contexts/Auth/AuthContext";
+import { useFavorites } from "../contexts/favorites/FavContext";
 
 const MovieCard = ({
   className,
   movie: { id, poster_path, title, vote_average, release_date, genre_ids },
 }) => {
-  const { movieFavBtn, favouriteMovies } = useAuth();
+  const { movieFavBtn, favouriteMovies } = useFavorites();
   let favColor = favouriteMovies.some((fav) => fav.id == id);
   return (
     <div className={`group relative block h-full ${className}`}>
