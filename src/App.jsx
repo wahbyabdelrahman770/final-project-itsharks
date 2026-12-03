@@ -40,6 +40,7 @@ import ActorDetails from "./pages/ActorDetails/ActorDetails";
 import SeasonMedia from "./pages/SeasonMedia/SeasonMedia";
 import MovieRecommendations from "./pages/MovieRecommendations/MovieRecommendations";
 import SeriesRecommendations from "./pages/SeriesRecommendations/SeriesRecommendations";
+import Register from "./pages/register/Register";
 import Profile from "./pages/Profile/Profile";
 import AuthContext from "./contexts/Auth/AuthContext";
 
@@ -127,6 +128,7 @@ const App = () => {
                   <Route path="/profile" element={<Profile />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
                 </Routes>
 
                 <Footer />
