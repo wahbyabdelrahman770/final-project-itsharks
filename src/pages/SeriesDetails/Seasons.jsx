@@ -66,12 +66,12 @@ const Seasons = () => {
         </span>
         <section className="flex flex-row justify-between items-end">
           <p className="mt-2 font-serif text-[1.9rem]  font-medium">Seasons</p>
-          <Link
+          {seasons.length > 5 && <Link
             to="seasons"
             className="text-[#f7f7f5] uppercase text-[9px] tracking-[1.2px] border-b border-b-[#ffffff1a] pb-1.5 font-bold duration-75 hover:text-[#e50924] hover:border-b-[#e50924] active:text-[#e50924] active:border-b-[#e50924]"
           >
             View All Seasons →
-          </Link>
+          </Link>}
         </section>
       </div>
 

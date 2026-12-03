@@ -4,6 +4,7 @@ import { useNav } from "../contexts/Navbar/Navbar";
 import { useTheme } from "../contexts/ThemeProvider";
 import { useState } from "react";
 import { FiUser, FiChevronDown } from "react-icons/fi";
+import { useAuth } from "../contexts/Auth/AuthContext";
 
 const FilmIcon = () => (
   <svg
@@ -108,17 +109,16 @@ const Nav = () => {
     setInput,
     searchResults,
     toggleSearch,
-    handleSearch,
     input,
     searchTitle,
   } = useNav();
+  const { user, logOut } = useAuth();
 
   const navLinks = [
     { label: "Home", to: "/" },
     { label: "Movies", to: "/movies" },
     { label: "Series", to: "/series" },
-    { label: "ContactUs", to: "/contact" },
-    { label: "Login", to: "/login" }
+    { label: "ContactUs", to: "/contact" }
   ];
 
   const { theme, setTheme } = useTheme();
@@ -147,25 +147,16 @@ const Nav = () => {
       onClick={toggleSearch}
       className="h-10 rounded-full border border-zinc-700  px-5 text-xs font-semibold  transition-colors"
     >
-      {searchTitle === "tv" ? "🎬 Movie" : "📺 Series"}
+      {searchTitle === "tv" ? "🎬 Movies" : "📺 Series"}
     </Button>
   );
 
-  const searchButton = (
-    <Button
-      onClick={handleSearch}
-      className="h-10 px-6 rounded-full font-semibold bg-sky-500 text-white hover:bg-sky-600 active:bg-sky-600"
-    >
-      Search
-    </Button>
-  );
   return (
     <nav
-      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-300 ${
-        theme === "light"
-          ? "bg-[#F4F5F7] text-[#171923]"
-          : "bg-[#090a0e] text-white"
-      }`}
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-300 ${theme === "light"
+        ? "bg-[#F4F5F7] text-[#171923]"
+        : "bg-[#090a0e] text-white"
+        }`}
     >
       <div className="max-w-400 mx-auto px-4 sm:px-6 lg:px-10">
         {/* Main Navbar */}
@@ -188,10 +179,9 @@ const Nav = () => {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative text-sm font-medium transition-colors duration-200 ${
-                      isActive
-                        ? "after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-red-600"
-                        : ""
+                    `relative text-sm font-medium transition-colors duration-200 ${isActive
+                      ? "after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-red-600"
+                      : ""
                     }`
                   }
                 >
@@ -199,6 +189,19 @@ const Nav = () => {
                 </NavLink>
               </li>
             ))}
+            {!user && <li>
+              <NavLink
+                to="/login"
+                className={({ isActive }) =>
+                  `relative text-sm font-medium transition-colors duration-200 ${isActive
+                    ? "after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-red-600"
+                    : ""
+                  }`
+                }
+              >
+                Login
+              </NavLink>
+            </li>}
           </ul>
 
           {/* Desktop Search & Actions */}
@@ -233,35 +236,34 @@ const Nav = () => {
               >
                 {searchTitle === "movie"
                   ? searchResults.map((search) => (
-                      <Link
-                        to={`/movies/${search.id}`}
-                        key={search.id}
-                        onClick={() => setInput("")}
-                        className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
-                      >
-                        {search.original_title}
-                      </Link>
-                    ))
+                    <Link
+                      to={`/movies/${search.id}`}
+                      key={search.id}
+                      onClick={() => setInput("")}
+                      className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
+                    >
+                      {search.original_title}
+                    </Link>
+                  ))
                   : searchResults.map((search) => (
-                      <Link
-                        to={`/series/${search.id}`}
-                        key={search.id}
-                        onClick={() => setInput("")}
-                        className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
-                      >
-                        {search.name}
-                      </Link>
-                    ))}
+                    <Link
+                      to={`/series/${search.id}`}
+                      key={search.id}
+                      onClick={() => setInput("")}
+                      className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
+                    >
+                      {search.name}
+                    </Link>
+                  ))}
               </div>
             </div>
 
-            {searchButton}
             {searchTypeButton}
             {themeButton}
           </div>
 
           {/* User Profile Dropdown Design */}
-          <div className="relative hidden lg:block">
+          {user && <div className="relative hidden lg:block">
             <button
               onClick={profileOpen}
               className="flex items-center cursor-pointer gap-2 rounded-full border border-zinc-700 p-1.5 hover:border-red-500 transition"
@@ -275,16 +277,15 @@ const Nav = () => {
 
             {isProfileOpen && (
               <div
-                className={`absolute right-0 top-full mt-3 w-56 rounded-xl border border-zinc-700  p-2 shadow-2xl ${
-                  theme === "light"
-                    ? "bg-[#F4F5F7] text-[#171923]"
-                    : "bg-[#090a0e] text-white"
-                }`}
+                className={`absolute right-0 top-full mt-3 w-56 rounded-xl border border-zinc-700  p-2 shadow-2xl ${theme === "light"
+                  ? "bg-[#F4F5F7] text-[#171923]"
+                  : "bg-[#090a0e] text-white"
+                  }`}
               >
                 <div className="px-3 py-3 border-b border-zinc-700">
-                  <p className=" font-semibold text-sm">Ahmed Mohamed</p>
+                  <p className=" font-semibold text-sm">{user?.name}</p>
                   <p className="text-gray-500 text-xs mt-1">
-                    ahmed@example.com
+                    {user?.email}
                   </p>
                 </div>
 
@@ -296,9 +297,11 @@ const Nav = () => {
                   <FiUser size={18} />
                   <span className="text-sm">My Profile</span>
                 </Link>
+
+                <button onClick={() => { logOut(); setIsProfileOpen(false); }} className="w-full flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 active:bg-red-600/10 active:text-red-500 transition cursor-pointer">Log Out</button>
               </div>
             )}
-          </div>
+          </div>}
           {/* Mobile Actions */}
           <div className="flex lg:hidden items-center gap-2">
             {themeButton}
@@ -326,10 +329,9 @@ const Nav = () => {
                       to={item.to}
                       onClick={() => setIsMenuOpen(false)}
                       className={({ isActive }) =>
-                        `block w-full px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
-                          isActive
-                            ? "bg-red-600/10 text-red-500 border-l-2 border-red-600"
-                            : "hover:bg-white/5 active:bg-white/5"
+                        `block w-full px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
+                          ? "bg-red-600/10 text-red-500 border-l-2 border-red-600"
+                          : "hover:bg-white/5 active:bg-white/5"
                         }`
                       }
                     >
@@ -337,7 +339,60 @@ const Nav = () => {
                     </NavLink>
                   </li>
                 ))}
+                {!user && <li>
+                  <NavLink
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `block w-full px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
+                        ? "bg-red-600/10 text-red-500 border-l-2 border-red-600"
+                        : "hover:bg-white/5 active:bg-white/5"
+                      }`
+                    }
+                  >
+                    Login
+                  </NavLink>
+                </li>}
               </ul>
+
+              {user && <button onClick={() => { logOut(); setIsMenuOpen(false); }} className="w-full flex items-center gap-3 px-3 py-2  rounded-lg  hover:bg-red-600/10 hover:text-red-500 active:bg-red-600/10 active:text-red-500 transition cursor-pointer">Log Out</button>}
+
+              {/* User Profile Dropdown Design */}
+              <div className="relative w-40">
+                {user && <Link
+                  to="/profile"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center gap-2.5 px-3 py-3 rounded-2xl bg-zinc-800 hover:bg-red-600 text-zinc-100 hover:text-white font-medium text-sm shadow-sm active:scale-95 transition-all duration-200"
+                >
+                  <FiUser size={18} />
+                  <span>My Profile</span>
+                </Link>}
+
+                {isProfileOpen && (
+                  <div
+                    className={`hidden lg:block absolute right-0 top-full mt-3 w-56 rounded-xl border border-zinc-700  p-2 shadow-2xl ${theme === "light"
+                      ? "bg-[#F4F5F7] text-[#171923]"
+                      : "bg-[#090a0e] text-white"
+                      }`}
+                  >
+                    <div className="px-3 py-3 border-b border-zinc-700">
+                      <p className=" font-semibold text-sm">{user?.name}</p>
+                      <p className="text-gray-500 text-xs mt-1">
+                        {user?.email}
+                      </p>
+                    </div>
+
+                    <Link
+                      to="/profile"
+                      onClick={() => setIsProfileOpen(false)}
+                      className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 transition"
+                    >
+                      <FiUser size={18} />
+                      <span className="text-sm">My Profile</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
 
               {/* Mobile Search */}
               <div className="flex flex-col gap-3 border-t border-zinc-800 pt-5">
@@ -370,75 +425,37 @@ const Nav = () => {
                     >
                       {searchTitle === "movie"
                         ? searchResults.map((search) => (
-                            <Link
-                              to={`/movies/${search.id}`}
-                              key={search.id}
-                              onClick={() => {
-                                setInput("");
-                                setIsMenuOpen(false);
-                              }}
-                              className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
-                            >
-                              {search.original_title}
-                            </Link>
-                          ))
+                          <Link
+                            to={`/movies/${search.id}`}
+                            key={search.id}
+                            onClick={() => {
+                              setInput("");
+                              setIsMenuOpen(false);
+                            }}
+                            className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
+                          >
+                            {search.original_title}
+                          </Link>
+                        ))
                         : searchResults.map((search) => (
-                            <Link
-                              to={`/series/${search.id}`}
-                              key={search.id}
-                              onClick={() => {
-                                setInput("");
-                                setIsMenuOpen(false);
-                              }}
-                              className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
-                            >
-                              {search.name}
-                            </Link>
-                          ))}
+                          <Link
+                            to={`/series/${search.id}`}
+                            key={search.id}
+                            onClick={() => {
+                              setInput("");
+                              setIsMenuOpen(false);
+                            }}
+                            className="block px-4 py-3 text-sm text-gray-200 hover:bg-cyan-500/20 active:bg-cyan-500/20 cursor-pointer transition-colors border-b border-gray-700/50 last:border-b-0"
+                          >
+                            {search.name}
+                          </Link>
+                        ))}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 w-full">
-                  <div className="flex-1">{searchButton}</div>
                   <div className="flex-1">{searchTypeButton}</div>
-                </div>
-                {/* User Profile Dropdown Design */}
-                <div className="relative w-40">
-                  <Link
-                    to="/profile"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-center gap-2.5 px-3 py-3 rounded-2xl bg-zinc-800 hover:bg-red-600 text-zinc-100 hover:text-white font-medium text-sm shadow-sm active:scale-95 transition-all duration-200"
-                  >
-                    <FiUser size={18} />
-                    <span>My Profile</span>
-                  </Link>
-
-                  {/* {isProfileOpen && (
-                    <div
-                      className={`absolute right-0 top-full mt-3 w-56 rounded-xl border border-zinc-700  p-2 shadow-2xl ${
-                        theme === "light"
-                          ? "bg-[#F4F5F7] text-[#171923]"
-                          : "bg-[#090a0e] text-white"
-                      }`}
-                    >
-                      <div className="px-3 py-3 border-b border-zinc-700">
-                        <p className=" font-semibold text-sm">Ahmed Mohamed</p>
-                        <p className="text-gray-500 text-xs mt-1">
-                          ahmed@example.com
-                        </p>
-                      </div>
-
-                      <Link
-                        to="/profile"
-                        onClick={() => setIsProfileOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 transition"
-                      >
-                        <FiUser size={18} />
-                        <span className="text-sm">My Profile</span>
-                      </Link>
-                    </div>
-                  )} */}
                 </div>
               </div>
             </div>
@@ -448,5 +465,4 @@ const Nav = () => {
     </nav>
   );
 };
-
 export default Nav;

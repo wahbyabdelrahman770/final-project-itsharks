@@ -35,10 +35,6 @@ const NavContext = ({ children }) => {
     setSearchTitle(searchTitle === "movie" ? "tv" : "movie");
   };
 
-  const handleSearch = () => {
-    searchData();
-  };
-
   useEffect(() => {
     if (input.trim() !== "") {
       searchData();
@@ -55,9 +51,7 @@ const NavContext = ({ children }) => {
         setInput,
         searchResults,
         setSearchResults,
-        // navLinks,
         toggleSearch,
-        handleSearch,
         input,
         searchTitle,
       }}
