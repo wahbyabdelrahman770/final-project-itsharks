@@ -116,6 +116,7 @@ const Nav = () => {
     { label: "Movies", to: "/movies" },
     { label: "Series", to: "/series" },
     { label: "ContactUs", to: "/contact" },
+    { label: "Login", to: "/login" }
   ];
 
   const { theme, setTheme } = useTheme();

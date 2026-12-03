@@ -40,6 +40,7 @@ import ActorDetails from "./pages/ActorDetails/ActorDetails";
 import SeasonMedia from "./pages/SeasonMedia/SeasonMedia";
 import MovieRecommendations from "./pages/MovieRecommendations/MovieRecommendations";
 import SeriesRecommendations from "./pages/SeriesRecommendations/SeriesRecommendations";
+import Register from "./pages/register/Register";
 
 const App = () => {
   const { theme } = useTheme();
@@ -50,11 +51,10 @@ const App = () => {
         <MovieContext>
           <SeriesContext>
             <div
-              className={`min-h-screen transition-colors duration-300 ${
-                theme === "light"
-                  ? "bg-[#F4F5F7] text-[#171923]"
-                  : "bg-[#08090d] text-[#E2E8F0]"
-              }`}
+              className={`min-h-screen transition-colors duration-300 ${theme === "light"
+                ? "bg-[#F4F5F7] text-[#171923]"
+                : "bg-[#08090d] text-[#E2E8F0]"
+                }`}
             >
               <Nav />
 
@@ -124,6 +124,7 @@ const App = () => {
 
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
               </Routes>
 
               <Footer />
