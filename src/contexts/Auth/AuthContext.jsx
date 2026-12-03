@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext({});
 
 const AuthProvider = ({ children }) => {
     const navigate = useNavigate();
-    const [user, setUser] = useState(sessionStorage?.user ? sessionStorage.user : null);
+    const [user, setUser] = useState(sessionStorage.user && sessionStorage.user[0] === '{' ? JSON.parse(sessionStorage.user) : null);
 
     const [loginLoading, setLoginLoading] = useState(false);
     const [loginError, setLoginError] = useState(false);
@@ -31,7 +31,9 @@ const AuthProvider = ({ children }) => {
             const request = await fetch(api, options);
             const response = await request.json();
             if (response.success === false) { throw new Error(response.message); }
+
             sessionStorage.user = JSON.stringify(response?.user);
+            setUser(response.user);
             navigate("/");
         }
         catch (e) {
@@ -75,16 +77,16 @@ const AuthProvider = ({ children }) => {
     }
 
     function logOut() {
-        if (sessionStorage?.user !== "null" && sessionStorage?.user !== "undefined" && sessionStorage.user) {
+        if (user) {
             sessionStorage.removeItem("user");
+            setUser(null);
             navigate("/");
         }
+        return;
     }
 
-    useEffect(() => { setUser(sessionStorage.user !== "undefined" && sessionStorage.user !== "null" && sessionStorage.user ? JSON.parse(sessionStorage.user) : null); }, [sessionStorage.user]);
-
     return (
-        <AuthContext.Provider value={{ user, login, register, loginLoading, loginError, registerLoading, registerError }}>
+        <AuthContext.Provider value={{ user, login, register, logOut, loginLoading, loginError, registerLoading, registerError }}>
             {children}
         </AuthContext.Provider>
     );

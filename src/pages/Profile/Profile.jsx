@@ -1,10 +1,12 @@
-import { FiUser, FiMail, FiPhone } from "react-icons/fi";
+import { FiUser, FiMail } from "react-icons/fi";
 import FavMovieCard from "../../components/FavMovieCard";
 import FavSeriesCard from "../../components/FavSeriesCard";
 import { useFavorites } from "../../contexts/favorites/FavContext";
+import { useAuth } from "../../contexts/Auth/AuthContext";
 
 const Profile = () => {
   const { favouriteMovies, favouriteSeries } = useFavorites();
+  const { user } = useAuth();
 
   return (
     <section className="min-h-screen px-5 md:px-10 py-16">
@@ -39,33 +41,27 @@ const Profile = () => {
                 Welcome Back
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-bold">Ahmed Mohamed</h2>
+              <h2 className="text-3xl md:text-4xl font-bold">{user?.name}</h2>
 
               <p className="text-gray-400 mt-2">
                 A passionate movie enthusiast who loves discovering
                 unforgettable stories.
               </p>
             </div>
-
-            {/* Edit Button */}
-            {/* <button className="flex items-center justify-center gap-2 px-5 py-3 border border-white/20 rounded-xl hover:bg-white/10 transition">
-              <FiEdit2 size={16} />
-              Edit Profile
-            </button> */}
           </div>
 
           <div className="h-px bg-white/10 my-8" />
 
           {/* Personal Details */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 justify-items-start sm:justify-items-center gap-6">
             <div className="flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-red-500">
                 <FiUser size={20} />
               </div>
 
               <div>
-                <p className="text-gray-500 text-xs mb-1">Full Name</p>
-                <p className="font-medium">Ahmed Mohamed</p>
+                <p className="text-gray-500 text-xs mb-1">Name</p>
+                <p className="font-medium">{user?.name}</p>
               </div>
             </div>
 
@@ -76,18 +72,7 @@ const Profile = () => {
 
               <div>
                 <p className="text-gray-500 text-xs mb-1">Email Address</p>
-                <p className="font-medium text-sm">ahmed@example.com</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-red-500">
-                <FiPhone size={20} />
-              </div>
-
-              <div>
-                <p className="text-gray-500 text-xs mb-1">Phone Number</p>
-                <p className="font-medium">+20 100 123 4567</p>
+                <p className="font-medium text-sm">{user?.email}</p>
               </div>
             </div>
 
@@ -98,7 +83,7 @@ const Profile = () => {
 
               <div>
                 <p className="text-gray-500 text-xs mb-1">Gender</p>
-                <p className="font-medium">Male</p>
+                <p className="font-medium">{user?.gender}</p>
               </div>
             </div>
           </div>

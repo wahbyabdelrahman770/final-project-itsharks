@@ -80,7 +80,7 @@ function HeroCarousel() {
             FEATURED THIS WEEK
           </div>
 
-          <h1 className="mb-6 max-w-3xl font-serif text-6xl leading-none font-bold tracking-tight md:text-7xl lg:text-8xl">
+          <h1 className="mb-6 max-w-3xl font-serif text-[clamp(50px,5vw,95px)] leading-none font-bold tracking-tight">
             {title}
           </h1>
 

@@ -43,6 +43,7 @@ import SeriesRecommendations from "./pages/SeriesRecommendations/SeriesRecommend
 import Register from "./pages/register/Register";
 import Profile from "./pages/Profile/Profile";
 import FavoritesProvider from "./contexts/favorites/FavContext";
+import MustLogin from "./components/MustLogin";
 
 const App = () => {
   const { theme } = useTheme();
@@ -54,11 +55,10 @@ const App = () => {
           <MovieContext>
             <SeriesContext>
               <div
-                className={`min-h-screen transition-colors duration-300 ${
-                  theme === "light"
+                className={`min-h-screen transition-colors duration-300 ${theme === "light"
                     ? "bg-[#F4F5F7] text-[#171923]"
                     : "bg-[#08090d] text-[#E2E8F0]"
-                }`}
+                  }`}
               >
                 <Nav />
 
@@ -125,7 +125,9 @@ const App = () => {
                       </ActorContext>
                     }
                   />
-                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/profile" element={<MustLogin>
+                    <Profile />
+                  </MustLogin>} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
