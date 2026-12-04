@@ -5,7 +5,10 @@ export default function ScrollToTop({ children }) {
     const { pathname } = useLocation();
 
     useEffect(() => {
-        window.scrollTo(0, 0);
+        setTimeout(() => {
+            window.scrollTo(0, 0);
+        }, [500]);
+        clearTimeout();
     }, [pathname]);
 
     return children;

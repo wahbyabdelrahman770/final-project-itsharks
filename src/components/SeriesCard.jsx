@@ -3,23 +3,29 @@ import { Link } from "react-router-dom";
 import { ImageWithLoading } from "./Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 import { getTvGenre } from "../utils/genres";
 import { useFavorites } from "../contexts/favorites/FavContext";
+import { useAuth } from "../contexts/Auth/AuthContext";
 
 const SeriesCard = ({
-  series: { id, poster_path, name, vote_average, first_air_date, genre_ids },
+  series: { id, poster_path, name, vote_average, first_air_date, genre_ids, genres },
 }) => {
-  const { seriesFavBtn, favouriteSeries } = useFavorites();
-  let favColor = favouriteSeries.some((fav) => fav.id == id);
+
+  const { addSeriesToFavorites, removeSeriesFromFavorites, favoriteSeries } = useFavorites();
+  const { user } = useAuth();
+
+  const inFavorites = favoriteSeries.some(series => series.id === id);
+
   return (
     <div className="group relative block h-full">
       {/* Favorite Button */}
-      <button
+      {user && <button
         type="button"
         aria-label="Add to favorites"
-        onClick={() => seriesFavBtn(id)}
-        className={`absolute cursor-pointer left-3 top-3 z-20 flex size-10 items-center justify-center rounded-full border border-white/15 ${favColor ? "bg-red-500" : "bg-black/70"}  text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-red-500 hover:bg-red-600 hover:text-white`}
+        onClick={() => { return inFavorites ? removeSeriesFromFavorites(id) : addSeriesToFavorites(id); }}
+        className={`absolute cursor-pointer left-3 top-3 z-20 flex size-10 items-center justify-center rounded-full border border-white/15 ${inFavorites ? "bg-red-500" : "bg-black/70"}  text-white backdrop-blur-md hover:scale-110 hover:border-red-500 hover:bg-red-600 hover:text-white active:scale-110 active:border-red-500 active:bg-red-600 active:text-white`}
       >
         <FaHeart className="text-base" />
-      </button>
+      </button>}
+
       <Link to={`/series/${id}`} className="group block h-full cursor-pointer">
         {/* Poster */}
         <div className="relative mb-4 aspect-2/3 overflow-hidden bg-gray-900">
@@ -53,7 +59,8 @@ const SeriesCard = ({
           <div className="flex items-center gap-2 text-xs tracking-wide text-gray-500">
             <span>{first_air_date.slice(0, 4)}</span>
             <span>•</span>
-            <span className="truncate">{getTvGenre(genre_ids[0])}</span>
+            {genre_ids && <span className="truncate">{getTvGenre(genre_ids[0])}</span>}
+            {genres && <span className="truncate">{genres[0].name}</span>}
           </div>
         </div>
       </Link>

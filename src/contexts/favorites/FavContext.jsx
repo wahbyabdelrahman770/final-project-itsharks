@@ -1,84 +1,105 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
 
 export const FavContext = createContext({});
 
+const STORAGE_KEY = "favorites";
+const TMDB_OPTIONS = {
+    method: "GET",
+    headers: {
+        accept: "application/json",
+        Authorization: `Bearer ${import.meta.env.VITE_TOKEN}`,
+    },
+};
+
+const readStorage = () => {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch {
+        return {};
+    }
+};
+
+const fetchDetails = (type, ids) =>
+    Promise.all(
+        ids.map(async (id) => {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/${type}/${id}`, TMDB_OPTIONS);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return await res.json();
+            } catch (e) {
+                console.error(`Failed to fetch ${type} ${id}`, e);
+                return null;
+            }
+        })
+    ).then(results => results.filter(Boolean));
+
 const FavoritesProvider = ({ children }) => {
-    const [favouriteMovies, setFavouriteMovies] = useState(() => {
-        const savedFav = localStorage.getItem("saveMovies");
+    const { user } = useAuth();
+    const userID = user?.id;
 
-        return savedFav ? JSON.parse(savedFav) : [];
-    });
-    const [favouriteSeries, setFavouriteSeries] = useState(() => {
-        const savedFav = localStorage.getItem("saveSeries");
+    const [favoriteMoviesIDs, setFavoriteMoviesIDs] = useState([]);
+    const [favoriteSeriesIDs, setFavoriteSeriesIDs] = useState([]);
+    const [favoriteMovies, setFavoriteMovies] = useState([]);
+    const [favoriteSeries, setFavoriteSeries] = useState([]);
+    const [loaded, setLoaded] = useState(false); // prevents overwriting storage before it's read
 
-        return savedFav ? JSON.parse(savedFav) : [];
-    });
-
-    const token = import.meta.env.VITE_TOKEN;
-
-    const options = {
-        method: "GET",
-        headers: {
-            accept: "application/json",
-            Authorization: `Bearer ${token}`,
-        },
-    };
-
-    const movieFavBtn = async (id) => {
-        try {
-            const apiLink = `https://api.themoviedb.org/3/movie/${id}`;
-            const req = await fetch(apiLink, options);
-            const res = await req.json();
-
-            let findFav = favouriteMovies.some((f) => f.id === id);
-            if (!findFav) {
-                const newFav = [...favouriteMovies, res];
-                setFavouriteMovies(newFav);
-                localStorage.setItem("saveMovies", JSON.stringify(newFav));
-            }
-        } catch (err) {
-            console.log(err.message);
+    // Load this user's favorites from localStorage
+    useEffect(() => {
+        setLoaded(false);
+        if (userID) {
+            const saved = readStorage()[userID] || { movies: [], series: [] };
+            setFavoriteMoviesIDs(saved.movies || []);
+            setFavoriteSeriesIDs(saved.series || []);
+            setLoaded(true);
+        } else {
+            setFavoriteMoviesIDs([]);
+            setFavoriteSeriesIDs([]);
         }
-    };
+    }, [userID]);
 
-    const removeMovieBtn = (id) => {
-        const del = favouriteMovies.filter((f) => f.id !== id);
-        setFavouriteMovies(del);
-        localStorage.setItem("saveMovies", JSON.stringify(del));
-    };
+    // Persist whenever the IDs change
+    useEffect(() => {
+        if (!userID || !loaded) return;
+        const all = readStorage();
+        all[userID] = { movies: favoriteMoviesIDs, series: favoriteSeriesIDs };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    }, [favoriteMoviesIDs, favoriteSeriesIDs, userID, loaded]);
 
-    const seriesFavBtn = async (id) => {
-        try {
-            const apiLink = `https://api.themoviedb.org/3/tv/${id}`;
-            const req = await fetch(apiLink, options);
-            const res = await req.json();
+    // Fetch movie details whenever the IDs change
+    useEffect(() => {
+        let cancelled = false;
+        fetchDetails("movie", favoriteMoviesIDs).then(data => {
+            if (!cancelled) setFavoriteMovies(data);
+        });
+        return () => { cancelled = true; };
+    }, [favoriteMoviesIDs]);
 
-            let findFav = favouriteSeries.some((f) => f.id === id);
-            if (!findFav) {
-                const newFav = [...favouriteSeries, res];
-                setFavouriteSeries(newFav);
-                localStorage.setItem("saveSeries", JSON.stringify(newFav));
-            }
-        } catch (err) {
-            console.log(err.message);
-        }
-    };
 
-    const removeSeriesBtn = (id) => {
-        const del = favouriteSeries.filter((f) => f.id !== id);
-        setFavouriteSeries(del);
-        localStorage.setItem("saveSeries", JSON.stringify(del));
-    };
+    useEffect(() => {
+        let cancelled = false;
+        fetchDetails("tv", favoriteSeriesIDs).then(data => {
+            if (!cancelled) setFavoriteSeries(data);
+        });
+        return () => { cancelled = true; };
+    }, [favoriteSeriesIDs]);
+
+    const addMovieToFavorites = (id) => setFavoriteMoviesIDs(prev => (prev.includes(id) ? prev : [...prev, id]));
+    const removeMovieFromFavorites = (id) => setFavoriteMoviesIDs(prev => prev.filter(x => x !== id));
+    const addSeriesToFavorites = (id) => setFavoriteSeriesIDs(prev => (prev.includes(id) ? prev : [...prev, id]));
+    const removeSeriesFromFavorites = (id) => setFavoriteSeriesIDs(prev => prev.filter(x => x !== id));
 
     return (
         <FavContext.Provider
             value={{
-                movieFavBtn,
-                seriesFavBtn,
-                favouriteMovies,
-                favouriteSeries,
-                removeMovieBtn,
-                removeSeriesBtn,
+                addMovieToFavorites,
+                removeMovieFromFavorites,
+                addSeriesToFavorites,
+                removeSeriesFromFavorites,
+                favoriteMoviesIDs,
+                favoriteSeriesIDs,
+                favoriteMovies,
+                favoriteSeries,
             }}
         >
             {children}
