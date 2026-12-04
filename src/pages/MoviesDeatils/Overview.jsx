@@ -3,6 +3,8 @@ import { useMovieDetails } from "../../contexts/Movie/MovieDetailsProvider";
 import { Button, Modal } from "@heroui/react";
 import PlayIcon from "../../components/PlayIcon";
 import { IframeWithLoading } from "../../components/Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
+import { useFavorites } from "../../contexts/favorites/FavContext";
+import { useAuth } from "../../contexts/Auth/AuthContext";
 
 const Overview = () => {
   const {
@@ -14,6 +16,11 @@ const Overview = () => {
     rating,
     trailerLink,
   } = useMovieDetails();
+
+  const { user } = useAuth();
+  const { favoriteMovies, addMovieToFavorites, removeMovieFromFavorites } = useFavorites();
+  const inFavorites = favoriteMovies.some(movie => movie.id === movieDetails?.id);
+
   return (
     <div
       className="w-full min-h-screen bg-cover bg-no-repeat"
@@ -79,27 +86,43 @@ const Overview = () => {
             {movieDetails?.overview}
           </p>
 
-          {trailerLink && (
-            <Modal>
-              <Button className="py-4 px-0 mt-7 w-41.25 bg-[#e50924] text-white text-[12px] font-semibold uppercase rounded-md cursor-pointer flex justify-evenly items-center duration-150 hover:shadow-[0px_0px_17px_2px_#eb3c3c] hover:-translate-y-1 active:shadow-[0px_0px_17px_2px_#eb3c3c] active:-translate-y-1">
-                <PlayIcon fill="white" className="w-6 h-6" /> Watch Trailer
-              </Button>
-              <Modal.Backdrop>
-                <Modal.Container size="cover">
-                  <Modal.Dialog className="bg-[#000000e6] flex justify-center items-center rounded-none">
-                    <Modal.CloseTrigger />
-                    <IframeWithLoading
-                      src={trailerLink}
-                      className="md:w-full h-62.5 md:h-full"
-                    ></IframeWithLoading>
-                  </Modal.Dialog>
-                </Modal.Container>
-              </Modal.Backdrop>
-            </Modal>
-          )}
+          <div className="w-full mt-7 flex flex-row justify-start items-center gap-x-4">
+            {trailerLink && (
+              <Modal>
+                <Button className="inline-flex items-center gap-2 rounded-lg h-[stretch] bg-red-600 px-2 py-1 md:px-4 md:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all duration-150 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-red-600 active:scale-95 hover:shadow-[0px_0px_17px_2px_#ff0000] active:shadow-[0px_0px_17px_2px_#ff0000] cursor-pointer">
+                  <PlayIcon fill="white" className="w-6 h-6" /> Watch Trailer
+                </Button>
+                <Modal.Backdrop>
+                  <Modal.Container size="cover">
+                    <Modal.Dialog className="bg-[#000000e6] flex justify-center items-center rounded-none">
+                      <Modal.CloseTrigger />
+                      <IframeWithLoading
+                        src={trailerLink}
+                        className="md:w-full h-62.5 md:h-full"
+                      ></IframeWithLoading>
+                    </Modal.Dialog>
+                  </Modal.Container>
+                </Modal.Backdrop>
+              </Modal>
+            )}
+
+            {user && !inFavorites && <button onClick={() => { addMovieToFavorites(movieDetails.id); }} className="inline-flex items-center gap-2 rounded-lg h-[stretch] bg-[#5309c3] px-2 py-1 md:px-4 md:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all duration-150 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-red-600 active:scale-95 hover:shadow-[0px_0px_17px_2px_#0200ff] active:shadow-[0px_0px_17px_2px_#0200ff] cursor-pointer">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" />
+              </svg>
+              Add To Favorites
+            </button>}
+
+            {user && inFavorites && <button onClick={() => { removeMovieFromFavorites(movieDetails.id); }} className="inline-flex items-center gap-2 rounded-lg h-[stretch] bg-black px-2 py-1 md:px-4 md:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all duration-150 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-red-600 active:scale-95 hover:shadow-[0px_0px_17px_2px_#0200ff] active:shadow-[0px_0px_17px_2px_#0200ff] cursor-pointer">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path fill="currentColor" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l18.5 18.5a.75.75 0 1 0 1.06-1.06l-3.234-3.234c1.91-1.94 3.454-4.294 3.454-7.236 0-2.928-2.464-5.25-5.437-5.25A5.5 5.5 0 0 0 12 7.052 5.5 5.5 0 0 0 7.688 5c-.752 0-1.466.15-2.115.42L3.28 2.22Zm-.99 6.666C2.264 9.005 2.25 9.127 2.25 9.25c0 3.925 2.438 7.111 4.739 9.256a25.175 25.175 0 0 0 4.244 3.17c.143.085.276.161.383.219l.022.012.007.004.003.001a.752.752 0 0 0 .704 0l.003-.001.007-.004.022-.012a15.247 15.247 0 0 0 .383-.218 25.18 25.18 0 0 0 3.095-2.208L2.29 8.886Z" />
+              </svg>
+              Remove from Favorites
+            </button>}
+          </div>
         </section>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 

@@ -3,24 +3,28 @@ import { Link } from "react-router-dom";
 import { ImageWithLoading } from "./Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 import { getMovieGenre } from "../utils/genres";
 import { useFavorites } from "../contexts/favorites/FavContext";
+import { useAuth } from "../contexts/Auth/AuthContext";
 
 const MovieCard = ({
   className,
-  movie: { id, poster_path, title, vote_average, release_date, genre_ids },
+  movie: { id, poster_path, title, vote_average, release_date, genre_ids, genres },
 }) => {
-  const { movieFavBtn, favouriteMovies } = useFavorites();
-  let favColor = favouriteMovies.some((fav) => fav.id == id);
+
+  const { addMovieToFavorites, removeMovieFromFavorites, favoriteMovies } = useFavorites();
+  const { user } = useAuth();
+
+  const inFavorites = favoriteMovies.some(movie => movie.id === id);
+
   return (
     <div className={`group relative block h-full ${className}`}>
       {/* Favorite Button */}
-      <button
+      {user && <button
         type="button"
-        aria-label="Add to favorites"
-        onClick={() => movieFavBtn(id)}
-        className={`absolute cursor-pointer left-3 top-3 z-20 flex size-10 items-center justify-center rounded-full border border-white/15 ${favColor ? "bg-red-500" : "bg-black/70"}  text-white backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-red-500 hover:bg-red-600 hover:text-white`}
+        onClick={() => { return inFavorites ? removeMovieFromFavorites(id) : addMovieToFavorites(id); }}
+        className={`absolute cursor-pointer left-3 top-3 z-20 flex size-10 items-center justify-center rounded-full border border-white/15 ${inFavorites ? "bg-red-500" : "bg-black/70"}  text-white backdrop-blur-md hover:scale-110 hover:border-red-500 hover:bg-red-600 hover:text-white active:scale-110 active:border-red-500 active:bg-red-600 active:text-white`}
       >
         <FaHeart className="text-base" />
-      </button>
+      </button>}
 
       <Link
         to={`/movies/${id}`}
@@ -58,7 +62,8 @@ const MovieCard = ({
           <div className="flex items-center gap-2 text-xs tracking-wide text-gray-500">
             <span>{release_date.slice(0, 4)}</span>
             <span>•</span>
-            <span className="truncate">{getMovieGenre(genre_ids[0])}</span>
+            {genre_ids && <span className="truncate">{getMovieGenre(genre_ids[0])}</span>}
+            {genres && <span className="truncate">{genres[0].name}</span>}
           </div>
         </div>
       </Link>

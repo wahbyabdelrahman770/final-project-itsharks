@@ -1,11 +1,11 @@
 import { FiUser, FiMail } from "react-icons/fi";
-import FavMovieCard from "../../components/FavMovieCard";
-import FavSeriesCard from "../../components/FavSeriesCard";
 import { useFavorites } from "../../contexts/favorites/FavContext";
 import { useAuth } from "../../contexts/Auth/AuthContext";
+import MovieCard from "../../components/MovieCard";
+import SeriesCard from "../../components/SeriesCard";
 
 const Profile = () => {
-  const { favouriteMovies, favouriteSeries } = useFavorites();
+  const { favoriteMovies, favoriteSeries } = useFavorites();
   const { user } = useAuth();
 
   return (
@@ -108,8 +108,9 @@ const Profile = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {favouriteMovies.map((fav) => {
-              return <FavMovieCard fav={fav} key={fav.id} />;
+            {favoriteMovies?.map((fav) => {
+              // return <FavMovieCard fav={fav} key={fav.id} />;
+              return <MovieCard movie={fav} key={fav.id} />;
             })}
           </div>
         </div>
@@ -133,8 +134,8 @@ const Profile = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {favouriteSeries.map((fav) => {
-              return <FavSeriesCard fav={fav} key={fav.id} />;
+            {favoriteSeries.map((fav) => {
+              return <SeriesCard series={fav} key={fav.id} />;
             })}
           </div>
         </div>
