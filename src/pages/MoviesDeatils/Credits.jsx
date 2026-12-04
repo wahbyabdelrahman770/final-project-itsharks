@@ -8,7 +8,7 @@ const Credits = () => {
 
   const firstThreeCast = cast.slice(0, 3);
 
-  const firstThreeCrew = [crew[0], crew[3], crew[6]];
+  const firstThreeCrew = crew.slice(0, 3);
 
   if (firstThreeCast.length == 0 && firstThreeCrew.length == 0) {
     return;
@@ -39,30 +39,30 @@ const Credits = () => {
         {/* Actors */}
         {firstThreeCast.map((person) => (
           <ActorCard
-            key={person.credit_id || person.id}
-            actorID={person.id}
+            key={person?.credit_id || person?.id}
+            actorID={person?.id}
             imgSrc={
-              person.profile_path
-                ? `https://image.tmdb.org/t/p/w342${person.profile_path}`
+              person?.profile_path
+                ? `https://image.tmdb.org/t/p/w342${person?.profile_path}`
                 : "/placeholderImg.avif"
             }
-            actorName={person.name}
-            actorRole={person.character}
+            actorName={person?.name}
+            actorRole={person?.character}
           />
         ))}
 
         {/* Crew */}
         {firstThreeCrew.map((person) => (
           <ActorCard
-            key={person.credit_id || person.id}
-            actorID={person.id}
+            key={person?.credit_id || person?.id}
+            actorID={person?.id}
             imgSrc={
-              person.profile_path
-                ? `https://image.tmdb.org/t/p/w342${person.profile_path}`
+              person?.profile_path
+                ? `https://image.tmdb.org/t/p/w342${person?.profile_path}`
                 : "/placeholderImg.avif"
             }
-            actorName={person.name}
-            actorRole={person.job}
+            actorName={person?.name}
+            actorRole={person?.job}
           />
         ))}
       </div>

@@ -4,8 +4,8 @@ import ActorCard from "../../components/ActorCard";
 
 const Credits = () => {
   const { cast, crew } = useSeriesDetails();
-  const firstThreeCast = [cast[0], cast[1], cast[2]];
-  const firstThreeCrew = [crew[0], crew[3], crew[6]];
+  const firstThreeCast = cast.slice(0, 3);
+  const firstThreeCrew = crew.slice(0, 3);
 
   if (firstThreeCast.length == 0 && firstThreeCrew.length == 0) {
     return;
@@ -37,7 +37,7 @@ const Credits = () => {
             person && (
               <ActorCard
                 key={Math.random()}
-                actorID={person.id}
+                actorID={person?.id}
                 imgSrc={
                   person?.profile_path
                     ? `https://media.themoviedb.org/t/p/original${person?.profile_path}`
@@ -54,7 +54,7 @@ const Credits = () => {
             person && (
               <ActorCard
                 key={Math.random()}
-                actorID={person.id}
+                actorID={person?.id}
                 imgSrc={
                   person?.profile_path
                     ? `https://media.themoviedb.org/t/p/original${person?.profile_path}`
