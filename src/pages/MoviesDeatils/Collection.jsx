@@ -46,9 +46,7 @@ const Collection = () => {
         <span className="text-[#e50924] text-[0.8rem] font-bold tracking-[2px] uppercase">
           Collection
         </span>
-        <p className="mt-2 font-serif text-[1.9rem] text-white font-medium">
-          {name}
-        </p>
+        <p className="mt-2 font-serif text-[1.9rem]  font-medium">{name}</p>
       </div>
 
       <div>

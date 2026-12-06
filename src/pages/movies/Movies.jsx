@@ -134,7 +134,7 @@ export default function Movies() {
             }}
             className={`${active === "Science Fiction" ? "bg-red-600 " : "  border border-gray-900 "} ${theme === "dark" ? "border-white" : "border-black"}  hover:bg-red-600 hover:text-white active:bg-red-600 active:text-white rounded-full px-6 py-2.5 text-[9px] font-bold tracking-wider transition-all cursor-pointer`}
           >
-            Science Fiction
+            SCIENCE FICTION
           </button>
 
           <button
