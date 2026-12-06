@@ -2,27 +2,36 @@
 @import "@heroui/styles";
 
 *::selection {
-    background-color: #e50924;
-    color: white;
+  background-color: #e50924;
+  color: white;
 }
 
 * {
-    scrollbar-width: thin;
-    scrollbar-color: #2c2d30 #ffffff00;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2d30 #ffffff00;
 }
 
 body {
-    background-color: #090b10;
+  background-color: #090b10;
 }
 
 .active {
-    padding-bottom: 0.5em;
-    border-bottom: 2px solid red;
-    filter: brightness(2);
+  padding-bottom: 0.5em;
+  border-bottom: 2px solid red;
+  filter: brightness(2);
 }
 
 .activeMedia {
-    background-color: red;
-    padding: 8px;
-    border-radius: 12px;
+  background-color: red;
+  padding: 8px;
+  border-radius: 12px;
 }
+/* @layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: transparent !important;
+  }
+} */

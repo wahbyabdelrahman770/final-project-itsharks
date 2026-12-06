@@ -1,53 +1,61 @@
 import { Link } from "react-router-dom";
 import { useSeriesDetails } from "../../contexts/Series/SeriesDetailsProvider";
+import { useTheme } from "../../contexts/ThemeProvider";
 import { FaPlay, FaStar } from "react-icons/fa";
 import { ImageWithLoading } from "../../components/Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 
 export const Season = ({
   to,
-  season: {
-    name,
-    poster_path,
-    air_date,
-    vote_average,
-    episode_count,
-  },
+  season: { id, name, poster_path, air_date, vote_average, episode_count },
 }) => {
+  const { theme } = useTheme();
+
   return (
-    <Link to={to} className="group block h-full cursor-pointer">
-      {/* Poster */}
-      <div className="relative mb-4 aspect-2/3 overflow-hidden bg-gray-900">
+    <Link
+      to={to}
+      className="group relative block h-full transition-transform duration-300 ease-out hover:-translate-y-2"
+    >
+      <div
+        className={`relative mb-3.5 aspect-2/3 overflow-hidden rounded-2xl bg-gray-900 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-red-500/15 ${
+          theme === "light"
+            ? "border border-gray-300/90 shadow-md group-hover:border-red-500/70"
+            : "border border-white/5"
+        }`}
+      >
         <ImageWithLoading
-          src={`https://media.themoviedb.org/t/p/original${poster_path}`}
+          src={
+            poster_path
+              ? `https://media.themoviedb.org/t/p/original${poster_path}`
+              : "/placeholderImg.avif"
+          }
           alt={name}
           loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-active:scale-110"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-active:scale-110"
         />
 
-        {/* Rating */}
-        <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded bg-black/85 px-3 py-2 text-xs font-bold text-yellow-400">
-          <FaStar />
-          {vote_average?.toFixed(1)}
-        </div>
+        {vote_average > 0 && (
+          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-lg bg-black/85 px-3 py-2 text-xs font-bold text-yellow-400 backdrop-blur-sm">
+            <FaStar />
+            {vote_average?.toFixed(1)}
+          </div>
+        )}
 
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/65 opacity-0 transition duration-300 group-hover:opacity-100 group-active:opacity-100">
-          <div className="flex size-16 items-center justify-center rounded-full border border-white/70  transition duration-300 group-hover:scale-110 group-hover:border-red-600 group-hover:bg-red-600 group-active:scale-110 group-active:border-red-600 group-active:bg-red-600">
-            <FaPlay className="text-2xl" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition-all duration-300 group-hover:opacity-100 group-active:opacity-100">
+          <div className="flex size-14 items-center justify-center rounded-full border border-white/70 transition-all duration-300 group-hover:scale-110 group-hover:border-[#e50924] group-hover:bg-[#e50924] group-active:scale-110 group-active:border-[#e50924] group-active:bg-[#e50924]">
+            <FaPlay className="ml-1 text-xl text-white" />
           </div>
         </div>
       </div>
 
-      {/* Movie Information */}
-      <div>
-        <h3 className="mb-2  truncate text-base font-bold transition group-hover:text-red-500 group-active:text-red-500">
+      <div className="px-0.5">
+        <h3 className="mb-1 truncate text-base font-bold transition-colors duration-200 group-hover:text-red-500 group-active:text-red-500">
           {name}
         </h3>
 
-        <div className="flex items-center gap-2 text-xs tracking-wide text-gray-500">
-          <span>{air_date?.slice(0, 4)}</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500">
+          <span>{air_date?.slice(0, 4) || "Unknown"}</span>
           <span>•</span>
-          <span className="truncate">{episode_count} Episodes</span>
+          <span>{episode_count} Episodes</span>
         </div>
       </div>
     </Link>
@@ -56,32 +64,51 @@ export const Season = ({
 
 const Seasons = () => {
   const { seasons } = useSeriesDetails();
+  const { theme } = useTheme();
+
   const firstFiveSeasons = seasons.slice(0, 5);
 
   return (
-    <div className="w-[93%] mx-auto my-8">
-      <div className="mb-4 flex flex-col">
-        <span className="text-[#e50924] text-[0.8rem] font-bold tracking-[2px] uppercase">
-          the complete journey
+    <div className="w-[93%] mx-auto my-12">
+      <div className="mb-7">
+        <span className="text-[#e50924] text-xs font-bold tracking-[2.5px] uppercase">
+          The Complete Journey
         </span>
-        <section className="flex flex-row justify-between items-end">
-          <p className="mt-2 font-serif text-[1.9rem]  font-medium">Seasons</p>
-          {seasons.length > 5 && <Link
-            to="seasons"
-            className="text-[#f7f7f5] uppercase text-[9px] tracking-[1.2px] border-b border-b-[#ffffff1a] pb-1.5 font-bold duration-75 hover:text-[#e50924] hover:border-b-[#e50924] active:text-[#e50924] active:border-b-[#e50924]"
-          >
-            View All Seasons →
-          </Link>}
+
+        <section className="mt-2 flex flex-row justify-between items-end gap-3">
+          <div className="flex items-center gap-3">
+            <h2
+              className={`font-serif text-3xl md:text-4xl font-semibold ${
+                theme === "light" ? "text-gray-900" : "text-white"
+              }`}
+            >
+              Seasons
+            </h2>
+
+            <span className="rounded-full bg-[#e50924]/10 px-3 py-1 text-xs font-bold text-[#e50924]">
+              {seasons.length}
+            </span>
+          </div>
+
+          {seasons.length > 5 && (
+            <Link
+              to="seasons"
+              className="shrink-0 uppercase text-[9px] tracking-[1.2px] border-b border-white/10 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
+            >
+              View All Seasons →
+            </Link>
+          )}
         </section>
       </div>
 
-      <div className="mt-4 w-[95%] mx-auto md:w-full grid grid-cols-2 md:grid-cols-5 gap-4 space-y-3">
+      <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-8">
         {firstFiveSeasons?.map((season) => (
-          <Season
-            to={`season/${season?.season_number}`}
-            key={Math.random()}
-            season={season}
-          />
+          <div
+            key={season.id || season.season_number}
+            className="w-[44%] sm:w-[30%] md:w-[18%]"
+          >
+            <Season to={`season/${season?.season_number}`} season={season} />
+          </div>
         ))}
       </div>
     </div>
