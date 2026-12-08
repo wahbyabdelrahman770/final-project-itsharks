@@ -32,7 +32,7 @@ const SeasonMedia = () => {
     <div className="w-[93%] mx-auto pb-12">
       <Link
         to={`/series/${seriesID}/season/${seasonNumber}`}
-        className="inline-flex mt-8 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+        className="inline-flex mt-8 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
       >
         ← Back to {seasonDetails?.name}
       </Link>
@@ -57,20 +57,18 @@ const SeasonMedia = () => {
           <button
             key={tab.id}
             onClick={() => setActivePage(tab.id)}
-            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
-              activePage === tab.id
-                ? "bg-[#e50924] text-white shadow-md shadow-red-500/20"
-                : "text-gray-500 hover:bg-white hover:text-[#e50924]"
-            }`}
+            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${activePage === tab.id
+              ? "bg-[#e50924] text-white shadow-md shadow-red-500/20"
+              : "text-gray-500 hover:bg-white hover:text-[#e50924] active:bg-white active:text-[#e50924]"
+              }`}
           >
             {tab.label}
 
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] ${
-                activePage === tab.id
-                  ? "bg-white/20 text-white"
-                  : "bg-gray-200 text-gray-500"
-              }`}
+              className={`rounded-full px-2 py-0.5 text-[10px] ${activePage === tab.id
+                ? "bg-white/20 text-white"
+                : "bg-gray-200 text-gray-500"
+                }`}
             >
               {tab.count}
             </span>

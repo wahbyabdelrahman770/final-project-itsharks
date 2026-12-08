@@ -12,7 +12,7 @@ const SeasonFullCast = () => {
     <div className="relative w-[93%] mx-auto pb-12">
       <Link
         to={`/series/${seriesID}/season/${seasonNumber}`}
-        className="inline-flex mt-8 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+        className="inline-flex mt-8 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
       >
         ← Back to {seasonDetails?.name}
       </Link>

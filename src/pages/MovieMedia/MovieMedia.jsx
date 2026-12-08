@@ -25,9 +25,9 @@ const MovieMedia = () => {
       {/* Back To Movie */}
       <Link
         to={`/movies/${movieID}`}
-        className="group mt-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-[#e50924]"
+        className="group mt-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-[#e50924] active:text-[#e50924]"
       >
-        <span className="transition-transform duration-300 group-hover:-translate-x-1">
+        <span className="transition-transform duration-300 group-hover:-translate-x-1 group-active:-translate-x-1">
           ←
         </span>
         Back to {movieDetails?.title}
@@ -52,15 +52,14 @@ const MovieMedia = () => {
 
       {/* Media Navigation */}
       <section className="mb-10 overflow-x-auto rounded-2xl border border-gray-500/10 bg-gray-500/10 p-1.5 shadow-lg">
-        <div className="flex min-w-[440px] items-center justify-between gap-1">
+        <div className="flex min-w-110 items-center justify-between gap-1">
           <button
             onClick={() => setActivePage("backdrops")}
             aria-pressed={activePage === "backdrops"}
-            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${
-              activePage === "backdrops"
-                ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
-                : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924]"
-            }`}
+            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${activePage === "backdrops"
+              ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
+              : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924] active:bg-gray-500/10 active:text-[#e50924]"
+              }`}
           >
             Backdrops
           </button>
@@ -68,11 +67,10 @@ const MovieMedia = () => {
           <button
             onClick={() => setActivePage("posters")}
             aria-pressed={activePage === "posters"}
-            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${
-              activePage === "posters"
-                ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
-                : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924]"
-            }`}
+            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${activePage === "posters"
+              ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
+              : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924] active:bg-gray-500/10 active:text-[#e50924]"
+              }`}
           >
             Posters
           </button>
@@ -80,11 +78,10 @@ const MovieMedia = () => {
           <button
             onClick={() => setActivePage("logos")}
             aria-pressed={activePage === "logos"}
-            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${
-              activePage === "logos"
-                ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
-                : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924]"
-            }`}
+            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${activePage === "logos"
+              ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
+              : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924] active:bg-gray-500/10 active:text-[#e50924]"
+              }`}
           >
             Logos
           </button>
@@ -92,11 +89,10 @@ const MovieMedia = () => {
           <button
             onClick={() => setActivePage("videos")}
             aria-pressed={activePage === "videos"}
-            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${
-              activePage === "videos"
-                ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
-                : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924]"
-            }`}
+            className={`flex-1 cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:text-base ${activePage === "videos"
+              ? "bg-[#e50924] text-white shadow-lg shadow-red-600/25"
+              : "text-gray-500 hover:bg-gray-500/10 hover:text-[#e50924] active:bg-gray-500/10 active:text-[#e50924]"
+              }`}
           >
             Videos
           </button>
@@ -104,7 +100,7 @@ const MovieMedia = () => {
       </section>
 
       {/* Media Content */}
-      <div className="min-h-[300px]">
+      <div className="min-h-75">
         {activePage === "backdrops" && backdrops.length !== 0 && (
           <BackDrops backdrops={backdrops} />
         )}

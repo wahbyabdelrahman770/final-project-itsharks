@@ -31,7 +31,7 @@ const SeriesMedia = () => {
     <div className="w-[93%] md:w-[96%] mx-auto min-h-screen pb-12">
       <Link
         to={`/series/${seriesID}`}
-        className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+        className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
       >
         ← Back to {seriesDetails?.name}
       </Link>
@@ -56,17 +56,15 @@ const SeriesMedia = () => {
           <button
             key={tab.id}
             onClick={() => setActivePage(tab.id)}
-            className={`flex flex-1 min-w-[110px] items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-              activePage === tab.id
-                ? "bg-[#e50924] text-white shadow-lg shadow-red-500/20"
-                : "text-gray-500 hover:bg-white/5 hover:text-red-500"
-            }`}
+            className={`flex flex-1 min-w-27.5 items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activePage === tab.id
+              ? "bg-[#e50924] text-white shadow-lg shadow-red-500/20"
+              : "text-gray-500 hover:bg-white/5 hover:text-red-500 active:bg-white/5 active:text-red-500"
+              }`}
           >
             {tab.label}
             <span
-              className={`text-[10px] ${
-                activePage === tab.id ? "text-white/80" : "text-gray-500"
-              }`}
+              className={`text-[10px] ${activePage === tab.id ? "text-white/80" : "text-gray-500"
+                }`}
             >
               {tab.count}
             </span>
@@ -74,7 +72,7 @@ const SeriesMedia = () => {
         ))}
       </section>
 
-      <div className="mt-8 min-h-[300px]">
+      <div className="mt-8 min-h-75">
         {activePage === "backdrops" && backdrops.length !== 0 && (
           <BackDrops backdrops={backdrops} />
         )}

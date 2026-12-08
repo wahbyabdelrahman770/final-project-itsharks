@@ -10,7 +10,7 @@ const SeriesRecommendations = () => {
       <div className="w-[93%] mx-auto">
         <Link
           to={`/series/${seriesID}`}
-          className="inline-flex items-center gap-2 mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-all duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+          className="inline-flex items-center gap-2 mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-all duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
         >
           ← Back to {seriesDetails?.name}
         </Link>
@@ -39,7 +39,7 @@ const SeriesRecommendations = () => {
             ))}
           </div>
         ) : (
-          <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+          <div className="flex min-h-75 flex-col items-center justify-center text-center">
             <p className="text-xl font-semibold text-gray-400">
               No recommendations found
             </p>

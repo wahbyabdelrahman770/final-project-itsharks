@@ -11,9 +11,9 @@ const MovieFullCast = () => {
       {/* Back To Movie */}
       <Link
         to={`/movies/${movieID}`}
-        className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-red-500"
+        className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-red-500 active:text-red-500"
       >
-        <span className="transition-transform duration-300 group-hover:-translate-x-1">
+        <span className="transition-transform duration-300 group-hover:-translate-x-1 group-active:-translate-x-1">
           ←
         </span>
         Back to {movieDetails?.title}
@@ -37,7 +37,7 @@ const MovieFullCast = () => {
       </div>
 
       {/* Cast & Crew */}
-      <div className="mx-auto flex max-w-[1500px] flex-col gap-16 lg:flex-row lg:items-start lg:gap-10">
+      <div className="mx-auto flex max-w-375 flex-col gap-16 lg:flex-row lg:items-start lg:gap-10">
         {/* Cast Section */}
         {cast.length > 0 && (
           <section className="min-w-0 flex-1">

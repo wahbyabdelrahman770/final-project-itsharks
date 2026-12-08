@@ -151,7 +151,7 @@ const Register = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700"
+                                className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700 active:text-gray-700"
                             >
                                 {showPassword ? 'Hide' : 'Show'}
                             </button>
@@ -179,8 +179,8 @@ const Register = () => {
                                         className={`py-2.5 px-2 text-xs sm:text-sm font-medium rounded-md border text-center transition cursor-pointer focus:outline-none ${isSelected
                                             ? 'bg-red-500 border-red-600 text-white'
                                             : errors.gender
-                                                ? 'bg-black border-red-500 text-white hover:bg-white hover:text-black'
-                                                : 'bg-black border-gray-300 text-white hover:bg-white hover:text-black'
+                                                ? 'bg-black border-red-500 text-white hover:bg-white hover:text-black active:bg-white active:text-black'
+                                                : 'bg-black border-gray-300 text-white hover:bg-white hover:text-black active:bg-white active:text-black'
                                             }`}
                                     >
                                         {option.label}
@@ -206,7 +206,7 @@ const Register = () => {
                     Already have an account?
                     <Link
                         to="/login"
-                        className="font-medium ml-1.5 text-red-600 hover:text-red-700 hover:underline"
+                        className="font-medium ml-1.5 text-red-600 hover:text-red-700 hover:underline active:text-red-700 active:underline"
                     >
                         Login
                     </Link>

@@ -18,11 +18,11 @@ export function ShowMoreText({ text, maxLines = 3, className = "" }) {
   const clampStyle = isExpanded
     ? {}
     : {
-        display: "-webkit-box",
-        WebkitLineClamp: maxLines,
-        WebkitBoxOrient: "vertical",
-        overflow: "hidden",
-      };
+      display: "-webkit-box",
+      WebkitLineClamp: maxLines,
+      WebkitBoxOrient: "vertical",
+      overflow: "hidden",
+    };
 
   useLayoutEffect(() => {
     const el = textRef.current;
@@ -78,7 +78,7 @@ const Episode = ({
     : "/placeholderImg.avif";
 
   return (
-    <div className="w-full rounded-2xl border border-white/5  p-3 sm:p-4 transition-colors duration-300 hover:border-white/15">
+    <div className="w-full rounded-2xl border border-white/5  p-3 sm:p-4 transition-colors duration-300 hover:border-white/15 active:border-white/15">
       <div className="flex flex-col sm:flex-row gap-4">
         <img
           className="w-full sm:w-44 aspect-video sm:aspect-4/3 rounded-xl object-cover"
@@ -133,7 +133,7 @@ const Credits = ({ firstThreeCast, firstThreeCrew }) => {
 
           <Link
             to="credits"
-            className="shrink-0 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+            className="shrink-0 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
           >
             View Full Cast and Crew →
           </Link>
@@ -240,7 +240,7 @@ const Season = () => {
       <div className="w-[93%] mx-auto">
         <Link
           to={`/series/${seriesID}`}
-          className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-500 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+          className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-500 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
         >
           ← Back to {name}
         </Link>
@@ -278,7 +278,7 @@ const Season = () => {
           </div>
 
           {overview && (
-            <div className="mt-5 w-full rounded-xl bg-white/[0.03] p-4">
+            <div className="mt-5 w-full rounded-xl bg-white/3 p-4">
               <ShowMoreText
                 className="text-center text-sm leading-7 text-gray-500"
                 text={overview}
@@ -288,7 +288,7 @@ const Season = () => {
 
           {trailerLink && (
             <Modal>
-              <Button className="mt-6 py-4 px-5 w-full max-w-[240px] bg-[#e50924]  text-xs font-semibold uppercase rounded-xl cursor-pointer flex justify-center gap-3 items-center transition-all duration-200 hover:shadow-[0px_0px_17px_2px_#eb3c3c] hover:-translate-y-1 active:shadow-[0px_0px_17px_2px_#eb3c3c] active:-translate-y-1">
+              <Button className="mt-6 py-4 px-5 w-full max-w-60 bg-[#e50924]  text-xs font-semibold uppercase rounded-xl cursor-pointer flex justify-center gap-3 items-center transition-all duration-200 hover:shadow-[0px_0px_17px_2px_#eb3c3c] hover:-translate-y-1 active:shadow-[0px_0px_17px_2px_#eb3c3c] active:-translate-y-1">
                 <PlayIcon fill="white" className="w-5 h-5" />
                 Watch Trailer
               </Button>

@@ -66,16 +66,16 @@ const MustLogin = ({ children }) => {
                 <div className="flex flex-col gap-3">
                     <Link
                         to="/login"
-                        className="group relative inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-red-600 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_0_25px_-4px_rgba(220,38,38,0.6)] transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_32px_-2px_rgba(239,68,68,0.8)] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-zinc-950 active:scale-[0.99]"
+                        className="group relative inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-red-600 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_0_25px_-4px_rgba(220,38,38,0.6)] transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_32px_-2px_rgba(239,68,68,0.8)] active:bg-red-500 active:shadow-[0_0_32px_-2px_rgba(239,68,68,0.8)] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-zinc-950 active:scale-[0.99]"
                     >
-                        <LogIn className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        <LogIn className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-active:translate-x-0.5" />
                         <span>Sign In to Continue</span>
                     </Link>
 
                     {/* Secondary Action: Return Home */}
                     <Link
                         to="/"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800/90 bg-zinc-900/40 px-6 py-3 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-700 focus:ring-offset-2 focus:ring-offset-zinc-950"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800/90 bg-zinc-900/40 px-6 py-3 text-sm font-medium text-zinc-400 transition-colors duration-200 hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 active:border-zinc-700 active:bg-zinc-900 active:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-700 focus:ring-offset-2 focus:ring-offset-zinc-950"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         <span>Return to Home</span>

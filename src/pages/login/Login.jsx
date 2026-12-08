@@ -114,7 +114,7 @@ const Login = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
-                                className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700"
+                                className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-gray-500 hover:text-gray-700 active:text-gray-700"
                             >
                                 {showPassword ? 'Hide' : 'Show'}
                             </button>
@@ -139,7 +139,7 @@ const Login = () => {
                     Don't have an account?
                     <Link
                         to="/register"
-                        className="ml-1.5 font-medium text-red-600 hover:text-red-700 hover:underline"
+                        className="ml-1.5 font-medium text-red-600 hover:text-red-700 hover:underline active:text-red-700 active:underline"
                     >
                         Create one
                     </Link>

@@ -14,7 +14,7 @@ const SeriesFullCast = () => {
       <div className="w-[93%] mx-auto">
         <Link
           to={`/series/${seriesID}`}
-          className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+          className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
         >
           ← Back to {seriesDetails?.name}
         </Link>
@@ -25,9 +25,8 @@ const SeriesFullCast = () => {
           </p>
 
           <h1
-            className={`text-3xl md:text-4xl font-bold ${
-              isLight ? "text-gray-900" : "text-white"
-            }`}
+            className={`text-3xl md:text-4xl font-bold ${isLight ? "text-gray-900" : "text-white"
+              }`}
           >
             Cast and Crew
           </h1>
@@ -45,9 +44,8 @@ const SeriesFullCast = () => {
             <section className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-7">
                 <h2
-                  className={`text-2xl font-bold ${
-                    isLight ? "text-gray-900" : "text-white"
-                  }`}
+                  className={`text-2xl font-bold ${isLight ? "text-gray-900" : "text-white"
+                    }`}
                 >
                   Cast
                 </h2>
@@ -78,9 +76,8 @@ const SeriesFullCast = () => {
             <section className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-7">
                 <h2
-                  className={`text-2xl font-bold ${
-                    isLight ? "text-gray-900" : "text-white"
-                  }`}
+                  className={`text-2xl font-bold ${isLight ? "text-gray-900" : "text-white"
+                    }`}
                 >
                   Crew
                 </h2>
@@ -109,7 +106,7 @@ const SeriesFullCast = () => {
         </div>
 
         {cast.length === 0 && crew.length === 0 && (
-          <div className="flex min-h-[300px] items-center justify-center">
+          <div className="flex min-h-75 items-center justify-center">
             <p className="text-lg font-semibold text-gray-500">
               No cast or crew information available.
             </p>
