@@ -23,6 +23,7 @@ const SeriesCard = ({
     useFavorites();
   const { user } = useAuth();
   const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const inFavorites = favoriteSeries.some((series) => series.id === id);
 
@@ -34,7 +35,7 @@ const SeriesCard = ({
       {user && (
         <button
           type="button"
-          aria-label="Add to favorites"
+          aria-label={inFavorites ? "Remove from favorites" : "Add to favorites"}
           onClick={() => {
             if (inFavorites) {
               removeSeriesFromFavorites(id);
@@ -42,9 +43,11 @@ const SeriesCard = ({
                 icon: "💔",
                 style: {
                   borderRadius: "12px",
-                  background: "#18181b",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: isDark ? "#18181b" : "#ffffff",
+                  color: isDark ? "#ffffff" : "#111216",
+                  border: isDark
+                    ? "1px solid rgba(255,255,255,0.1)"
+                    : "1px solid rgba(0,0,0,0.1)",
                 },
               });
             } else {
@@ -52,9 +55,11 @@ const SeriesCard = ({
               toast.success("Added to favorites!", {
                 style: {
                   borderRadius: "12px",
-                  background: "#18181b",
-                  color: "#fff",
-                  border: "1px solid rgba(239,68,68,0.4)",
+                  background: isDark ? "#18181b" : "#ffffff",
+                  color: isDark ? "#ffffff" : "#111216",
+                  border: isDark
+                    ? "1px solid rgba(239,68,68,0.4)"
+                    : "1px solid rgba(220,38,38,0.3)",
                 },
                 iconTheme: {
                   primary: "#ef4444",
@@ -75,9 +80,9 @@ const SeriesCard = ({
       <Link to={`/series/${id}`} className="block h-full cursor-pointer">
         {/* Poster */}
         <div
-          className={`relative mb-3.5 aspect-2/3 overflow-hidden rounded-2xl bg-gray-900 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-red-500/15 group-active:shadow-xl group-active:shadow-red-500/15 ${theme === "light"
-            ? "border border-gray-300/90 shadow-md group-hover:border-red-500/70 group-active:border-red-500/70"
-            : "border-0"
+          className={`relative mb-3.5 aspect-2/3 overflow-hidden rounded-2xl border transition-all duration-300 group-hover:shadow-xl group-hover:shadow-red-500/15 group-active:shadow-xl group-active:shadow-red-500/15 ${isDark
+            ? "border-white/10 bg-[#15161b] group-hover:border-red-500/50 group-active:border-red-500/50"
+            : "border-gray-300/90 bg-[#eceef2] shadow-md group-hover:border-red-500/70 group-active:border-red-500/70"
             }`}
         >
           <ImageWithLoading
@@ -106,11 +111,19 @@ const SeriesCard = ({
 
         {/* Series Information */}
         <div className="px-0.5">
-          <h3 className="mb-1 truncate text-base font-bold transition-colors duration-200 group-hover:text-red-500 group-active:text-red-500">
+          <h3
+            className={`mb-1 truncate text-base font-bold transition-colors duration-200 ${isDark
+              ? "text-white group-hover:text-red-500 group-active:text-red-500"
+              : "text-[#111216] group-hover:text-red-600 group-active:text-red-600"
+              }`}
+          >
             {name}
           </h3>
 
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
+          <div
+            className={`flex items-center gap-2 text-xs font-medium ${isDark ? "text-red-400" : "text-red-600"
+              }`}
+          >
             <span>{first_air_date?.slice(0, 4)}</span>
             <span className="text-red-500/70">•</span>
             {genre_ids && (

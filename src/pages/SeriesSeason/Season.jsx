@@ -4,6 +4,7 @@ import Loading from "../../components/Loading";
 import { useSeriesDetails } from "../../contexts/Series/SeriesDetailsProvider";
 import formatDate from "../../utils/dateFormatter";
 import { useSeriesSeasonDetails } from "../../contexts/Series/SeriesSeasonProvider";
+import { useTheme } from "../../contexts/ThemeProvider";
 import ActorCard from "../../components/ActorCard";
 import { Button, Modal } from "@heroui/react";
 import { IframeWithLoading } from "../../components/Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
@@ -52,7 +53,7 @@ export function ShowMoreText({ text, maxLines = 3, className = "" }) {
           type="button"
           onClick={() => setIsExpanded((prev) => !prev)}
           aria-expanded={isExpanded}
-          className="cursor-pointer text-red-500 hover:underline active:underline"
+          className="mt-1 cursor-pointer text-xs font-semibold text-red-500 transition-colors hover:text-red-400 hover:underline active:text-red-400 active:underline"
         >
           {isExpanded ? "Show less" : "Show more"}
         </button>
@@ -63,7 +64,6 @@ export function ShowMoreText({ text, maxLines = 3, className = "" }) {
 
 const Episode = ({
   episode: {
-    id,
     air_date,
     episode_number,
     name,
@@ -72,28 +72,41 @@ const Episode = ({
     still_path,
     vote_average,
   },
+  isDark,
 }) => {
   const imgPath = still_path
     ? `https://media.themoviedb.org/t/p/original${still_path}`
     : "/placeholderImg.avif";
 
   return (
-    <div className="w-full rounded-2xl border border-white/5  p-3 sm:p-4 transition-colors duration-300 hover:border-white/15 active:border-white/15">
+    <div
+      className={`w-full rounded-2xl border p-3 sm:p-4 transition-colors duration-300 hover:border-red-500/40 active:border-red-500/40 ${isDark
+        ? "border-white/10 bg-[#181920]"
+        : "border-black/10 bg-white shadow-xs"
+        }`}
+    >
       <div className="flex flex-col sm:flex-row gap-4">
         <img
-          className="w-full sm:w-44 aspect-video sm:aspect-4/3 rounded-xl object-cover"
+          className={`w-full sm:w-44 aspect-video sm:aspect-4/3 rounded-xl border object-cover ${isDark ? "border-white/10" : "border-black/10"
+            }`}
           src={imgPath}
           alt={name}
           loading="lazy"
         />
 
-        <div className="min-w-0 flex-1 ">
-          <p className="mb-2 text-base sm:text-lg font-bold">
-            <span className="mr-1 text-[#e50924]">{episode_number}.</span>
+        <div className="min-w-0 flex-1">
+          <p
+            className={`mb-2 text-base sm:text-lg font-bold ${isDark ? "text-white" : "text-[#111216]"
+              }`}
+          >
+            <span className="mr-1.5 text-[#e50924]">{episode_number}.</span>
             {name}
           </p>
 
-          <p className="mb-3 text-xs text-gray-600">
+          <p
+            className={`mb-3 text-xs ${isDark ? "text-gray-500" : "text-gray-600"
+              }`}
+          >
             {formatDate(air_date)} <span className="mx-1">•</span>
             {runtime ? `${runtime} min` : "Runtime unavailable"}
           </p>
@@ -101,13 +114,19 @@ const Episode = ({
           {overview && (
             <ShowMoreText
               text={overview}
-              className="text-sm leading-6 text-gray-500"
+              className={`text-sm leading-6 ${isDark ? "text-gray-400" : "text-gray-600"
+                }`}
             />
           )}
         </div>
 
         <div className="flex sm:flex-col items-center gap-1 sm:items-end shrink-0">
-          <span className="text-yellow-400">
+          <span
+            className={`rounded-full border px-2.5 py-1 text-xs font-bold ${isDark
+              ? "border-yellow-400/20 bg-yellow-400/10 text-yellow-400"
+              : "border-amber-500/25 bg-amber-500/10 text-amber-700"
+              }`}
+          >
             ⭐ {vote_average ? Number(vote_average).toFixed(1) : "N/A"}
           </span>
         </div>
@@ -116,7 +135,7 @@ const Episode = ({
   );
 };
 
-const Credits = ({ firstThreeCast, firstThreeCrew }) => {
+const Credits = ({ firstThreeCast, firstThreeCrew, isDark }) => {
   if (firstThreeCast.length === 0 && firstThreeCrew.length === 0) {
     return null;
   }
@@ -129,11 +148,19 @@ const Credits = ({ firstThreeCast, firstThreeCrew }) => {
         </span>
 
         <section className="flex flex-row justify-between items-end gap-3">
-          <h2 className="mt-2 font-serif text-3xl font-medium">Cast & Crew</h2>
+          <h2
+            className={`mt-2 font-serif text-3xl font-medium ${isDark ? "text-white" : "text-[#111216]"
+              }`}
+          >
+            Cast & Crew
+          </h2>
 
           <Link
             to="credits"
-            className="shrink-0 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
+            className={`shrink-0 uppercase text-[9px] tracking-[1.2px] border-b pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924] ${isDark
+              ? "text-gray-400 border-white/15"
+              : "text-gray-600 border-black/15"
+              }`}
           >
             View Full Cast and Crew →
           </Link>
@@ -203,9 +230,11 @@ const Season = () => {
   } = useSeriesSeasonDetails();
 
   const { name } = useSeriesDetails();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const listRef = useRef(null);
-  const [listMaxHeight, setListMaxHeight] = useState(null);
+  const [listMaxHeight, setListMaxHeight] = useState(undefined);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -235,12 +264,20 @@ const Season = () => {
     return <Loading />;
   }
 
+  const hasMoreEpisodes = (episodes?.length || 0) > VISIBLE_EPISODES;
+
   return (
-    <div className="pb-12">
+    <div
+      className={`pb-12 transition-colors ${isDark ? "bg-[#090a0e] text-white" : "bg-[#f8f9fb] text-[#111216]"
+        }`}
+    >
       <div className="w-[93%] mx-auto">
         <Link
           to={`/series/${seriesID}`}
-          className="inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] text-gray-500 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
+          className={`inline-flex items-center mt-8 uppercase text-[10px] tracking-[1.2px] border-b pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924] ${isDark
+            ? "text-gray-400 border-white/10"
+            : "text-gray-600 border-black/10"
+            }`}
         >
           ← Back to {name}
         </Link>
@@ -249,7 +286,12 @@ const Season = () => {
       {/* Season Information */}
       <div className="w-[93%] mx-auto my-10 flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
         <section className="w-full md:w-[28%] lg:w-[24%] shrink-0 flex flex-col items-center">
-          <div className="w-[65%] sm:w-[45%] md:w-full overflow-hidden rounded-2xl border border-white/10 shadow-xl shadow-black/20">
+          <div
+            className={`w-[65%] sm:w-[45%] md:w-full overflow-hidden rounded-2xl border ${isDark
+              ? "border-white/10 shadow-xl shadow-black/20"
+              : "border-black/10 shadow-lg shadow-black/10"
+              }`}
+          >
             <img
               src={poster || "/placeholderImg.avif"}
               alt={seasonDetails?.name}
@@ -262,25 +304,41 @@ const Season = () => {
               {name}
             </p>
 
-            <h1 className="text-2xl md:text-3xl font-bold ">
+            <h1 className="text-2xl md:text-3xl font-bold">
               {seasonDetails?.name}
             </h1>
           </div>
 
           <div className="mt-4 flex flex-wrap justify-center gap-3 text-xs">
-            <span className="rounded-full bg-white/5 px-4 py-2 text-gray-500">
+            <span
+              className={`rounded-full border px-4 py-2 ${isDark
+                ? "border-white/10 bg-white/5 text-gray-400"
+                : "border-black/10 bg-white text-gray-700"
+                }`}
+            >
               {formatDate(air_date)}
             </span>
 
-            <span className="rounded-full bg-yellow-400/10 px-4 py-2 font-bold text-yellow-400">
+            <span
+              className={`rounded-full border px-4 py-2 font-bold ${isDark
+                ? "border-yellow-400/20 bg-yellow-400/10 text-yellow-400"
+                : "border-amber-500/25 bg-amber-500/10 text-amber-700"
+                }`}
+            >
               ⭐ {vote_average ? Number(vote_average).toFixed(1) : "N/A"}
             </span>
           </div>
 
           {overview && (
-            <div className="mt-5 w-full rounded-xl bg-white/3 p-4">
+            <div
+              className={`mt-5 w-full rounded-xl border p-4 ${isDark
+                ? "border-white/10 bg-white/3"
+                : "border-black/10 bg-white"
+                }`}
+            >
               <ShowMoreText
-                className="text-center text-sm leading-7 text-gray-500"
+                className={`text-center text-sm leading-7 ${isDark ? "text-gray-400" : "text-gray-600"
+                  }`}
                 text={overview}
               />
             </div>
@@ -288,7 +346,7 @@ const Season = () => {
 
           {trailerLink && (
             <Modal>
-              <Button className="mt-6 py-4 px-5 w-full max-w-60 bg-[#e50924]  text-xs font-semibold uppercase rounded-xl cursor-pointer flex justify-center gap-3 items-center transition-all duration-200 hover:shadow-[0px_0px_17px_2px_#eb3c3c] hover:-translate-y-1 active:shadow-[0px_0px_17px_2px_#eb3c3c] active:-translate-y-1">
+              <Button className="mt-6 py-4 px-5 w-full max-w-60 bg-[#e50924] text-white text-xs font-semibold uppercase rounded-xl cursor-pointer flex justify-center gap-3 items-center transition-all duration-200 hover:shadow-[0px_0px_17px_2px_#eb3c3c] hover:-translate-y-1 active:shadow-[0px_0px_17px_2px_#eb3c3c] active:-translate-y-1">
                 <PlayIcon fill="white" className="w-5 h-5" />
                 Watch Trailer
               </Button>
@@ -316,22 +374,44 @@ const Season = () => {
                 Episode Guide
               </p>
 
-              <h2 className="text-2xl md:text-3xl font-bold ">Episodes</h2>
+              <h2 className="text-2xl md:text-3xl font-bold">Episodes</h2>
             </div>
 
-            <span className="rounded-full bg-white/5 px-4 py-2 text-xs font-bold text-gray-500">
+            <span
+              className={`rounded-full border px-4 py-2 text-xs font-bold ${isDark
+                ? "border-white/10 bg-white/5 text-gray-400"
+                : "border-black/10 bg-white text-gray-700"
+                }`}
+            >
               {episodes?.length || 0} Episodes
             </span>
           </div>
 
           <div
-            ref={listRef}
-            style={{ maxHeight: listMaxHeight }}
-            className="flex flex-col gap-y-3 overflow-y-auto pr-2"
+            className={`relative rounded-2xl border p-3 sm:p-4 transition-colors ${isDark
+              ? "border-white/10 bg-[#131419]/80 shadow-lg shadow-black/25"
+              : "border-black/10 bg-[#eef0f4] shadow-sm"
+              }`}
           >
-            {episodes?.map((episode) => (
-              <Episode key={episode.id} episode={episode} />
-            ))}
+            <div
+              ref={listRef}
+              style={{ maxHeight: listMaxHeight }}
+              className="flex flex-col gap-y-3 overflow-y-auto pr-1.5"
+            >
+              {episodes?.map((episode) => (
+                <Episode key={episode.id} episode={episode} isDark={isDark} />
+              ))}
+            </div>
+
+            {hasMoreEpisodes && (
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-3 bottom-3 h-10 rounded-b-xl bg-linear-to-t to-transparent sm:inset-x-4 sm:bottom-4 ${isDark
+                  ? "from-[#131419] via-[#131419]/75"
+                  : "from-[#eef0f4] via-[#eef0f4]/80"
+                  }`}
+              />
+            )}
           </div>
         </section>
       </div>
@@ -339,6 +419,7 @@ const Season = () => {
       <Credits
         firstThreeCast={cast.slice(0, 3)}
         firstThreeCrew={crew.slice(0, 3)}
+        isDark={isDark}
       />
 
       <Media

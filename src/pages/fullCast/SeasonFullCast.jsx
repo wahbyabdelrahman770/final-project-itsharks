@@ -40,23 +40,19 @@ const SeasonFullCast = () => {
               <div className="w-10 h-1 rounded-full bg-[#e50924] mx-auto mt-3" />
             </div>
 
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8">
               {cast.map((person) => (
-                <div
-                  key={person.credit_id || person.id}
-                  className="w-[42%] sm:w-[25%] md:w-[22%] lg:w-[30%] xl:w-[24%]"
-                >
-                  <ActorCard
-                    actorID={person.id}
-                    imgSrc={
-                      person?.profile_path
-                        ? `https://media.themoviedb.org/t/p/original${person.profile_path}`
-                        : "/placeholderImg.avif"
-                    }
-                    actorName={person?.name}
-                    actorRole={person?.character}
-                  />
-                </div>
+                <ActorCard
+                  key={person.credit_id}
+                  actorID={person.id}
+                  imgSrc={
+                    person?.profile_path
+                      ? `https://media.themoviedb.org/t/p/original${person.profile_path}`
+                      : "/placeholderImg.avif"
+                  }
+                  actorName={person?.name}
+                  actorRole={person?.character}
+                />
               ))}
             </div>
           </div>
@@ -69,23 +65,19 @@ const SeasonFullCast = () => {
               <div className="w-10 h-1 rounded-full bg-[#e50924] mx-auto mt-3" />
             </div>
 
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8">
               {crew.map((person) => (
-                <div
-                  key={person.credit_id || person.id}
-                  className="w-[42%] sm:w-[25%] md:w-[22%] lg:w-[30%] xl:w-[24%]"
-                >
-                  <ActorCard
-                    actorID={person.id}
-                    imgSrc={
-                      person?.profile_path
-                        ? `https://media.themoviedb.org/t/p/original${person.profile_path}`
-                        : "/placeholderImg.avif"
-                    }
-                    actorName={person?.name}
-                    actorRole={person?.job}
-                  />
-                </div>
+                <ActorCard
+                  key={person.credit_id}
+                  actorID={person.id}
+                  imgSrc={
+                    person?.profile_path
+                      ? `https://media.themoviedb.org/t/p/original${person.profile_path}`
+                      : "/placeholderImg.avif"
+                  }
+                  actorName={person?.name}
+                  actorRole={person?.job}
+                />
               ))}
             </div>
           </div>

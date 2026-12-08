@@ -22,7 +22,7 @@ const Recommendations = () => {
       </div>
 
       <div className="mt-4 w-[95%] mx-auto md:w-full grid grid-cols-2 md:grid-cols-5 gap-4 space-y-3">
-        {recommendedSeries.map((series) => (
+        {recommendedSeries.slice(0, 5).map((series) => (
           <SeriesCard key={Math.random()} series={series} />
         ))}
       </div>

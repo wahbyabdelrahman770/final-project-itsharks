@@ -54,7 +54,7 @@ const SeriesFullCast = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8">
                 {cast.map((person) => (
                   <ActorCard
                     key={person.credit_id}
@@ -86,7 +86,7 @@ const SeriesFullCast = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8">
                 {crew.map((person) => (
                   <ActorCard
                     key={person.credit_id}

@@ -134,7 +134,7 @@ const Nav = () => {
       variant="flat"
       size="sm"
       aria-label="Toggle theme"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => { sessionStorage.theme = theme === "light" ? "dark" : "light"; setTheme(theme === "light" ? "dark" : "light"); }}
       className="w-10 min-w-10 h-10 grid place-items-center rounded-full border border-zinc-700  transition-colors "
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}

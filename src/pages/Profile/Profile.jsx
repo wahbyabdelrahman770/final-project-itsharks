@@ -3,86 +3,128 @@ import { useFavorites } from "../../contexts/favorites/FavContext";
 import { useAuth } from "../../contexts/Auth/AuthContext";
 import MovieCard from "../../components/MovieCard";
 import SeriesCard from "../../components/SeriesCard";
+import { useTheme } from "../../contexts/ThemeProvider";
 
 const Profile = () => {
   const { favoriteMovies, favoriteSeries } = useFavorites();
   const { user } = useAuth();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
-    <section className="min-h-screen px-5 md:px-10 py-16">
-      <div className="max-w-325 mx-auto">
+    <section
+      className={`min-h-screen px-5 py-16 transition-colors md:px-10 ${isDark ? "bg-[#090a0e] text-white" : "bg-[#f8f9fb] text-[#111216]"
+        }`}
+    >
+      <div className="mx-auto max-w-325">
         {/* Page Heading */}
         <div className="mb-12">
-          <p className="text-red-500 uppercase tracking-[5px] text-xs font-bold mb-4">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[5px] text-red-500">
             Your Personal Space
           </p>
 
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+          <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
             My Profile<span className="text-red-600">.</span>
           </h1>
 
-          <p className="text-gray-400 mt-4 max-w-xl">
+          <p
+            className={`mt-4 max-w-xl ${isDark ? "text-gray-400" : "text-gray-600"
+              }`}
+          >
             Manage your personal information and explore your favorite cinematic
             stories.
           </p>
         </div>
 
         {/* User Information */}
-        <div className=" border border-white/10 rounded-2xl p-6 md:p-10 mb-12">
-          <div className="flex flex-col md:flex-row md:items-center gap-7">
+        <div
+          className={`mb-12 rounded-2xl border p-6 transition-colors md:p-10 ${isDark
+            ? "border-white/10 bg-[#131419] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+            : "border-black/10 bg-white shadow-[0_14px_35px_rgba(17,18,22,0.06)]"
+            }`}
+        >
+          <div className="flex flex-col gap-7 md:flex-row md:items-center">
             {/* Avatar */}
-            <div className="w-28 h-28 rounded-full bg-red-600/10 border border-red-500/30 flex items-center justify-center shrink-0">
+            <div
+              className={`flex h-28 w-28 shrink-0 items-center justify-center rounded-full border ${isDark
+                ? "border-red-500/30 bg-red-600/10"
+                : "border-red-500/25 bg-red-600/10"
+                }`}
+            >
               <FiUser className="text-red-500" size={55} />
             </div>
 
             {/* User Name */}
             <div className="flex-1">
-              <p className="text-gray-500 uppercase tracking-widest text-xs mb-2">
+              <p
+                className={`mb-2 text-xs uppercase tracking-widest ${isDark ? "text-gray-500" : "text-gray-500"
+                  }`}
+              >
                 Welcome Back
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-bold">{user?.name}</h2>
+              <h2 className="text-3xl font-bold md:text-4xl">{user?.name}</h2>
 
-              <p className="text-gray-400 mt-2">
+              <p
+                className={`mt-2 ${isDark ? "text-gray-400" : "text-gray-600"
+                  }`}
+              >
                 A passionate movie enthusiast who loves discovering
                 unforgettable stories.
               </p>
             </div>
           </div>
 
-          <div className="h-px bg-white/10 my-8" />
+          <div
+            className={`my-8 h-px ${isDark ? "bg-white/10" : "bg-black/10"}`}
+          />
 
           {/* Personal Details */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 justify-items-start sm:justify-items-center gap-6">
+          <div className="grid grid-cols-1 gap-6 justify-items-start sm:grid-cols-3 sm:justify-items-center">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-red-500">
+              <div
+                className={`flex h-11 w-11 items-center justify-center rounded-xl border text-red-500 ${isDark
+                  ? "border-white/10 bg-white/5"
+                  : "border-black/10 bg-[#f8f9fb]"
+                  }`}
+              >
                 <FiUser size={20} />
               </div>
 
               <div>
-                <p className="text-gray-500 text-xs mb-1">Name</p>
+                <p className="mb-1 text-xs text-gray-500">Name</p>
                 <p className="font-medium">{user?.name}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-red-500">
+              <div
+                className={`flex h-11 w-11 items-center justify-center rounded-xl border text-red-500 ${isDark
+                  ? "border-white/10 bg-white/5"
+                  : "border-black/10 bg-[#f8f9fb]"
+                  }`}
+              >
                 <FiMail size={20} />
               </div>
 
               <div>
-                <p className="text-gray-500 text-xs mb-1">Email Address</p>
-                <p className="font-medium text-sm">{user?.email}</p>
+                <p className="mb-1 text-xs text-gray-500">Email Address</p>
+                <p className="text-sm font-medium">{user?.email}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-red-500">
+              <div
+                className={`flex h-11 w-11 items-center justify-center rounded-xl border text-red-500 ${isDark
+                  ? "border-white/10 bg-white/5"
+                  : "border-black/10 bg-[#f8f9fb]"
+                  }`}
+              >
                 <FiUser size={20} />
               </div>
 
               <div>
-                <p className="text-gray-500 text-xs mb-1">Gender</p>
+                <p className="mb-1 text-xs text-gray-500">Gender</p>
                 <p className="font-medium">{user?.gender}</p>
               </div>
             </div>
@@ -91,53 +133,80 @@ const Profile = () => {
 
         {/* Favorite Movies */}
         <div>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-red-500 uppercase tracking-[4px] text-xs font-bold mb-3">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[4px] text-red-500">
                 Your Collection
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-bold">
+              <h2 className="text-3xl font-bold md:text-4xl">
                 Favorite Movies<span className="text-red-600">.</span>
               </h2>
 
-              <p className="text-gray-500 mt-2">
+              <p
+                className={`mt-2 ${isDark ? "text-gray-500" : "text-gray-600"
+                  }`}
+              >
                 The movies you love the most.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {favoriteMovies?.map((fav) => {
-              // return <FavMovieCard fav={fav} key={fav.id} />;
-              return <MovieCard movie={fav} key={fav.id} />;
-            })}
-          </div>
+          {favoriteMovies?.length > 0 ? (
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+              {favoriteMovies.map((fav) => (
+                <MovieCard movie={fav} key={fav.id} />
+              ))}
+            </div>
+          ) : (
+            <div
+              className={`rounded-2xl border p-8 text-center text-sm ${isDark
+                ? "border-white/10 bg-[#131419] text-gray-400"
+                : "border-black/10 bg-white text-gray-600"
+                }`}
+            >
+              No favorite movies yet.
+            </div>
+          )}
         </div>
 
         {/* Favorite Series */}
         <div>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8 pt-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 pt-20">
             <div>
-              <p className="text-red-500 uppercase tracking-[4px] text-xs font-bold mb-3">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[4px] text-red-500">
                 Your Collection
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-bold">
+              <h2 className="text-3xl font-bold md:text-4xl">
                 Favorite Series<span className="text-red-600">.</span>
               </h2>
 
-              <p className="text-gray-500 mt-2">
+              <p
+                className={`mt-2 ${isDark ? "text-gray-500" : "text-gray-600"
+                  }`}
+              >
                 The series you love the most.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {favoriteSeries.map((fav) => {
-              return <SeriesCard series={fav} key={fav.id} />;
-            })}
-          </div>
+          {favoriteSeries?.length > 0 ? (
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+              {favoriteSeries.map((fav) => (
+                <SeriesCard series={fav} key={fav.id} />
+              ))}
+            </div>
+          ) : (
+            <div
+              className={`rounded-2xl border p-8 text-center text-sm ${isDark
+                ? "border-white/10 bg-[#131419] text-gray-400"
+                : "border-black/10 bg-white text-gray-600"
+                }`}
+            >
+              No favorite series yet.
+            </div>
+          )}
         </div>
       </div>
     </section>

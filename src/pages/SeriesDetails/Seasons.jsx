@@ -51,7 +51,7 @@ export const Season = ({
           {name}
         </h3>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-red-500">
           <span>{air_date?.slice(0, 4) || "Unknown"}</span>
           <span>•</span>
           <span>{episode_count} Episodes</span>
