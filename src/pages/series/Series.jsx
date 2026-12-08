@@ -167,21 +167,6 @@ const Series = () => {
           </button>
         </section>
 
-        {/* Results */}
-        <section className="flex justify-between items-center border-b border-white/10 pb-5 mb-7">
-          <p className="text-[11px] tracking-wider">
-            SHOWING{" "}
-            <span
-              className={`${theme === "dark" ? "text-white font-bold" : "text-black font-bold"}`}
-            >
-              20
-            </span>{" "}
-            OF 40 RESULTS
-          </p>
-
-          <span className="text-[11px] tracking-wider">20 PER PAGE</span>
-        </section>
-
         {/* Series */}
         {loading ? <Loading /> : <section className="grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-12">
           {series.map((ser) => {

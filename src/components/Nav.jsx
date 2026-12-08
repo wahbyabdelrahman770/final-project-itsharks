@@ -134,7 +134,7 @@ const Nav = () => {
       variant="flat"
       size="sm"
       aria-label="Toggle theme"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => { sessionStorage.theme = theme === "light" ? "dark" : "light"; setTheme(theme === "light" ? "dark" : "light"); }}
       className="w-10 min-w-10 h-10 grid place-items-center rounded-full border border-zinc-700  transition-colors "
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
@@ -266,7 +266,7 @@ const Nav = () => {
           {user && <div className="relative hidden lg:block">
             <button
               onClick={profileOpen}
-              className="flex items-center cursor-pointer gap-2 rounded-full border border-zinc-700 p-1.5 hover:border-red-500 transition"
+              className="flex items-center cursor-pointer gap-2 rounded-full border border-zinc-700 p-1.5 hover:border-red-500 active:border-red-500 transition"
             >
               <div className="w-8 h-8 rounded-full bg-red-600/15 text-red-500 grid place-items-center">
                 <FiUser size={19} />
@@ -292,7 +292,7 @@ const Nav = () => {
                 <Link
                   to="/profile"
                   onClick={() => setIsProfileOpen(false)}
-                  className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 transition"
+                  className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 active:bg-red-600/10 active:text-red-500 transition"
                 >
                   <FiUser size={18} />
                   <span className="text-sm">My Profile</span>
@@ -362,7 +362,7 @@ const Nav = () => {
                 {user && <Link
                   to="/profile"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center justify-center gap-2.5 px-3 py-3 rounded-2xl bg-zinc-800 hover:bg-red-600 text-zinc-100 hover:text-white font-medium text-sm shadow-sm active:scale-95 transition-all duration-200"
+                  className="flex items-center justify-center gap-2.5 px-3 py-3 rounded-2xl bg-zinc-800 hover:bg-red-600 active:bg-red-600 text-zinc-100 hover:text-white active:text-white font-medium text-sm shadow-sm active:scale-95 transition-all duration-200"
                 >
                   <FiUser size={18} />
                   <span>My Profile</span>
@@ -385,7 +385,7 @@ const Nav = () => {
                     <Link
                       to="/profile"
                       onClick={() => setIsProfileOpen(false)}
-                      className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 transition"
+                      className="flex items-center gap-3 px-3 py-3 mt-1 rounded-lg  hover:bg-red-600/10 hover:text-red-500 active:bg-red-600/10 active:text-red-500 transition"
                     >
                       <FiUser size={18} />
                       <span className="text-sm">My Profile</span>

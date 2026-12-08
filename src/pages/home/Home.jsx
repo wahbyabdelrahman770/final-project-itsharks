@@ -8,8 +8,8 @@ const Home = () => {
   return (
     <div>
       <HeroCarousel />
-      <PopularMovies />
       <TrendMovie />
+      <PopularMovies />
       <PopularSeries />
       <ExploreGenres />
     </div>

@@ -14,7 +14,7 @@ const SeriesAllSeasons = () => {
     <div className="w-[93%] mx-auto my-8 pb-12">
       <Link
         to={-1}
-        className="inline-flex items-center my-4 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+        className="inline-flex items-center my-4 uppercase text-[10px] tracking-[1.2px] text-gray-400 border-b border-white/10 pb-2 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924] active:border-[#e50924]"
       >
         ← Back to {name}
       </Link>

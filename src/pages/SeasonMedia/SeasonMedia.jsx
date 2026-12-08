@@ -5,6 +5,7 @@ import {
   Videos,
 } from "../../components/Movie-And-Series-Media-Page-Components/MovieAndSeriesMediaComponents";
 import { useSeriesSeasonDetails } from "../../contexts/Series/SeriesSeasonProvider";
+import { useTheme } from "../../contexts/ThemeProvider";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
@@ -19,6 +20,9 @@ const SeasonMedia = () => {
     videos,
   } = useSeriesSeasonDetails();
 
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const [activePage, setActivePage] = useState("backdrops");
 
   const tabs = [
@@ -29,68 +33,97 @@ const SeasonMedia = () => {
   ];
 
   return (
-    <div className="w-[93%] mx-auto pb-12">
+    <div
+      className={`mx-auto min-h-screen w-[93%] max-w-[1600px] pb-20 transition-colors ${isDark ? "text-white" : "text-[#111216]"
+        }`}
+    >
       <Link
         to={`/series/${seriesID}/season/${seasonNumber}`}
-        className="inline-flex mt-8 text-gray-500 uppercase text-[9px] tracking-[1.2px] border-b border-gray-300 pb-1.5 font-bold transition-colors duration-200 hover:text-[#e50924] hover:border-[#e50924] active:text-[#e50924]"
+        className={`group mt-8 inline-flex items-center gap-2 border-b pb-1.5 text-[10px] font-bold uppercase tracking-[1.5px] transition-colors duration-200 hover:border-[#e50924] hover:text-[#e50924] active:border-[#e50924] active:text-[#e50924] ${isDark
+          ? "border-white/10 text-gray-400"
+          : "border-black/10 text-gray-600"
+          }`}
       >
-        ← Back to {seasonDetails?.name}
+        <span className="transition-transform duration-300 group-hover:-translate-x-1 group-active:-translate-x-1">
+          ←
+        </span>
+        Back to {seasonDetails?.name}
       </Link>
 
-      <div className="my-10 text-center">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[2.5px] text-[#e50924]">
+      <div className="mx-auto mb-10 mt-12 max-w-3xl text-center">
+        <p className="text-xs font-bold uppercase tracking-[3px] text-[#e50924]">
           Explore the Collection
         </p>
 
-        <h1 className="text-3xl md:text-4xl font-bold">Season Media</h1>
+        <h1 className="mt-3 text-3xl font-bold md:text-5xl">Season Media</h1>
 
-        <p className="mt-3 text-sm text-gray-500">
+        <p
+          className={`mx-auto mt-4 max-w-xl text-sm leading-7 ${isDark ? "text-gray-400" : "text-gray-600"
+            }`}
+        >
           Explore images, posters, logos and videos from{" "}
-          <span className="font-semibold text-gray-700">
+          <span
+            className={`font-semibold ${isDark ? "text-gray-200" : "text-gray-800"
+              }`}
+          >
             {seasonDetails?.name}
           </span>
         </p>
       </div>
 
-      <section className="my-8 flex flex-wrap justify-center gap-2 rounded-2xl border border-gray-200 bg-[#f1f2f5] p-2">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActivePage(tab.id)}
-            className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
-              activePage === tab.id
-                ? "bg-[#e50924] text-white shadow-md shadow-red-500/20"
-                : "text-gray-500 hover:bg-white hover:text-[#e50924]"
-            }`}
-          >
-            {tab.label}
-
-            <span
-              className={`rounded-full px-2 py-0.5 text-[10px] ${
-                activePage === tab.id
-                  ? "bg-white/20 text-white"
-                  : "bg-gray-200 text-gray-500"
-              }`}
+      {/* Media Navigation */}
+      <section
+        className={`my-8 grid w-full grid-cols-2 gap-1.5 rounded-2xl border p-1.5 transition-colors sm:grid-cols-4 sm:gap-2 sm:p-2 ${isDark
+          ? "border-white/10 bg-[#15161b] shadow-lg"
+          : "border-black/10 bg-[#f1f2f5] shadow-sm"
+          }`}
+      >
+        {tabs.map((tab) => {
+          const isActive = activePage === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActivePage(tab.id)}
+              aria-pressed={isActive}
+              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-xs font-bold transition-all duration-200 cursor-pointer sm:gap-2 sm:px-4 sm:py-3 sm:text-sm ${isActive
+                ? "bg-[#e50924] text-white shadow-md shadow-red-600/25"
+                : isDark
+                  ? "text-gray-400 hover:bg-white/5 hover:text-white active:bg-white/5 active:text-white"
+                  : "text-gray-600 hover:bg-white hover:text-[#111216] active:bg-white active:text-[#111216]"
+                }`}
             >
-              {tab.count}
-            </span>
-          </button>
-        ))}
+              <span className="truncate">{tab.label}</span>
+              <span
+                className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold sm:px-2 ${isActive
+                  ? "bg-white/20 text-white"
+                  : isDark
+                    ? "bg-white/10 text-gray-300"
+                    : "bg-gray-200 text-gray-700"
+                  }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
       </section>
 
-      {activePage === "backdrops" && backdrops.length !== 0 && (
-        <BackDrops backdrops={backdrops} />
-      )}
+      <div className="min-h-75">
+        {activePage === "backdrops" && backdrops.length !== 0 && (
+          <BackDrops backdrops={backdrops} />
+        )}
 
-      {activePage === "posters" && posters.length !== 0 && (
-        <Posters posters={posters} />
-      )}
+        {activePage === "posters" && posters.length !== 0 && (
+          <Posters posters={posters} />
+        )}
 
-      {activePage === "logos" && logos.length !== 0 && <Logos logos={logos} />}
+        {activePage === "logos" && logos.length !== 0 && <Logos logos={logos} />}
 
-      {activePage === "videos" && videos.length !== 0 && (
-        <Videos videos={videos} />
-      )}
+        {activePage === "videos" && videos.length !== 0 && (
+          <Videos videos={videos} />
+        )}
+      </div>
     </div>
   );
 };

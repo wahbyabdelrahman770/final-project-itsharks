@@ -27,7 +27,7 @@ function PopularMovies() {
   return (
     <section className="w-full overflow-hidden px-6 py-16 md:px-12 lg:px-16">
       {/* Section Header */}
-      <div className="mb-10 flex items-end justify-between gap-5">
+      <div className="flex items-end justify-between gap-5">
         <div>
           <p className="mb-3 text-xs font-bold tracking-[3px] text-red-600">
             CURATED FOR YOU
@@ -83,7 +83,7 @@ function PopularMovies() {
           hide: false,
           dragSize: "auto",
         }}
-        className="popular-swiper w-full overflow-hidden! pb-12! [&_.swiper-scrollbar]:h-2! [&_.swiper-scrollbar]:rounded-full! [&_.swiper-scrollbar]:bg-gray-900! [&_.swiper-scrollbar-drag]:rounded-full! [&_.swiper-scrollbar-drag]:bg-gray-700! [&_.swiper-scrollbar-drag]:cursor-grab! [&_.swiper-scrollbar-drag]:active:cursor-grabbing"
+        className="popular-swiper w-full overflow-hidden! pb-12! pt-10! [&_.swiper-scrollbar]:h-2! [&_.swiper-scrollbar]:rounded-full! [&_.swiper-scrollbar]:bg-gray-900! [&_.swiper-scrollbar-drag]:rounded-full! [&_.swiper-scrollbar-drag]:bg-gray-700! [&_.swiper-scrollbar-drag]:cursor-grab! [&_.swiper-scrollbar-drag]:active:cursor-grabbing"
       >
         {popularMovies.slice(0, 10).map((movie) => {
           return (

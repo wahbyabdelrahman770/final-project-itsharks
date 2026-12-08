@@ -29,7 +29,7 @@ import SeriesAllSeasons from "./pages/SeriesAllSeasons/SeriesAllSeasons";
 
 // Media Pages (master)
 import MovieMedia from "./pages/MovieMedia/MovieMedia";
-import SeriesMedia from "./pages/SeriesMedia.jsx/SeriesMedia";
+import SeriesMedia from "./pages/SeriesMedia/SeriesMedia";
 
 // Theme (master)
 import { useTheme } from "./contexts/ThemeProvider";
@@ -56,11 +56,10 @@ const App = () => {
           <MovieContext>
             <SeriesContext>
               <div
-                className={`min-h-screen transition-colors duration-300 ${
-                  theme === "light"
+                className={`min-h-screen transition-colors duration-300 ${theme === "light"
                     ? "bg-[#F4F5F7] text-[#171923]"
                     : "bg-[#121212] text-[#E2E8F0]"
-                }`}
+                  }`}
               >
                 <Nav />
 

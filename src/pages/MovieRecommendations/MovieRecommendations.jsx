@@ -15,9 +15,9 @@ const MovieRecommendations = () => {
       {/* Back To Movie */}
       <Link
         to={`/movies/${movieID}`}
-        className="group mt-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-[#e50924]"
+        className="group mt-8 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[1.5px] text-gray-500 transition-colors duration-300 hover:text-[#e50924] active:text-[#e50924]"
       >
-        <span className="transition-transform duration-300 group-hover:-translate-x-1">
+        <span className="transition-transform duration-300 group-hover:-translate-x-1 group-active:-translate-x-1">
           ←
         </span>
         Back to {movieDetails?.title}
@@ -59,7 +59,7 @@ const MovieRecommendations = () => {
           ))}
         </div>
       ) : (
-        <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-gray-500/10 bg-gray-500/5 px-5 text-center">
+        <div className="flex min-h-75 flex-col items-center justify-center rounded-2xl border border-gray-500/10 bg-gray-500/5 px-5 text-center">
           <h2 className="text-xl font-bold">No Recommendations Found</h2>
 
           <p className="mt-3 text-sm text-gray-500">
@@ -68,7 +68,7 @@ const MovieRecommendations = () => {
 
           <Link
             to={`/movies/${movieID}`}
-            className="mt-6 rounded-full bg-[#e50924] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-red-700 active:scale-95"
+            className="mt-6 rounded-full bg-[#e50924] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-red-700 active:bg-red-700 active:scale-95"
           >
             Back to Movie
           </Link>

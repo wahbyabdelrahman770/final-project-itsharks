@@ -52,7 +52,7 @@ const SeriesDetailsProvider = ({ children }) => {
 
     const language = getLanguage(seriesDetails?.original_language);
 
-    const recommendedSeries = recommendations?.results.slice(0, 5);
+    const recommendedSeries = recommendations?.results;
 
     const trailerKey = videos?.results?.find(
         (item) =>
